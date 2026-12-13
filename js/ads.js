@@ -8,8 +8,8 @@
  * 2) 페이지에서 광고 자리 표시 방법
  *      <div class="sf-ad" data-ad-variant="banner"></div>  가로 배너 (섹션 사이)
  *      <div class="sf-ad" data-ad-variant="card"></div>    카드 격자 안의 카드 한 칸
- *      <main ... data-ad-cards="2">                         자바스크립트로 그리는 카드 목록:
- *                                                          4번째·11번째 카드 뒤에 광고 카드를 끼움
+ *      <main ... data-ad-cards="2">                         카드 격자 목록: 4번째·11번째 카드 뒤에 광고 카드를 끼움
+ *      <main ... data-ad-between="2">                       연도별 목록: 2번째·6번째 묶음 뒤에 가로 배너를 끼움
  * 3) 미리보기: 주소 끝에 ?adpreview 를 붙이면 광고 자리가 점선 상자로 보입니다.
  * 한 페이지 광고는 최대 3개로 제한합니다.
  * ========================================================================= */
@@ -18,6 +18,7 @@
   var ADSENSE_SLOT = '';
   var MAX_ADS = 3;
   var CARD_POSITIONS = [4, 11];
+  var BETWEEN_POSITIONS = [2, 6];
 
   var live = /^ca-pub-\d{16}$/.test(ADSENSE_CLIENT) && /^\d{6,}$/.test(ADSENSE_SLOT);
   var preview = /[?&]adpreview\b/.test(location.search);
@@ -30,8 +31,9 @@
     '.sf-ad-inner{padding:14px 14px 12px}',
     '.sf-ad[data-ad-variant="banner"]{margin:0 0 2rem}',
     '.sf-ad[data-ad-variant="banner"] .sf-ad-inner{min-height:100px}',
-    '.sf-ad[data-ad-variant="card"]{height:100%;min-height:12rem}',
-    '.sf-ad[data-ad-variant="card"] .sf-ad-inner{min-height:11rem}',
+    '.sf-ad[data-ad-variant="card"]{height:100%}',
+    '.sf-ad[data-ad-variant="card"] .sf-ad-inner{min-height:9.5rem}',
+    '.sf-ad[data-ad-variant="banner"].sf-ad-between{margin:0}',
     '.sf-ad-preview{display:flex;align-items:center;justify-content:center;height:100%;min-height:inherit;border:2px dashed #bae6fd;border-radius:.75rem;color:#7dd3fc;font-size:13px;font-weight:700}'
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -80,12 +82,34 @@
     });
   }
 
+  function placeBetween(box) {
+    var want = parseInt(box.getAttribute('data-ad-between'), 10) || 0;
+    if (box.querySelector('.sf-ad')) return;
+    var list = box;
+    while (list.children.length === 1) list = list.firstElementChild;
+    var items = Array.prototype.slice.call(list.children);
+    BETWEEN_POSITIONS.slice(0, want).forEach(function (pos) {
+      var after = items[pos - 1];
+      if (!after || !items[pos]) return;
+      var ad = document.createElement('div');
+      ad.className = 'sf-ad sf-ad-between'; ad.setAttribute('data-ad-variant', 'banner');
+      list.insertBefore(ad, after.nextSibling);
+      fill(ad);
+    });
+  }
+
   function run() {
     Array.prototype.forEach.call(document.querySelectorAll('.sf-ad[data-ad-variant]'), fill);
     Array.prototype.forEach.call(document.querySelectorAll('[data-ad-cards]'), function (box) {
       placeCards(box);
       new MutationObserver(function () {
         if (!box.querySelector('.sf-ad') && gridItems(box).length) { setTimeout(function () { placeCards(box); }, 0); }
+      }).observe(box, { childList: true });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ad-between]'), function (box) {
+      placeBetween(box);
+      new MutationObserver(function () {
+        if (!box.querySelector('.sf-ad')) { setTimeout(function () { placeBetween(box); }, 0); }
       }).observe(box, { childList: true });
     });
   }
