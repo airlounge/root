@@ -103,6 +103,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <script src="js/ads.js" defer></script>
 </head>
 
 <body class="relative min-h-screen flex flex-col antialiased selection:bg-sky-200/70 selection:text-sky-900 overflow-x-hidden">
@@ -249,9 +250,10 @@
     </section>
 
     <!-- Project Container -->
-    <main id="projectContainer" aria-live="polite">
+    <main id="projectContainer" data-ad-cards="2" aria-live="polite">
       <!-- Populated dynamically by JS -->
     </main>
+    <div class="mt-8"><div class="sf-ad" data-ad-variant="banner"></div></div>
   </div>
 
   <!-- Minimalist Light Footer -->

@@ -103,6 +103,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <script src="js/ads.js" defer></script>
 </head>
 
 <body class="relative min-h-screen flex flex-col antialiased selection:bg-sky-200/70 selection:text-sky-900 overflow-x-hidden">
@@ -230,7 +231,8 @@
       </div>
     </section>
 
-    <main id="peopleContainer" aria-live="polite"></main>
+    <main id="peopleContainer" data-ad-cards="2" aria-live="polite"></main>
+    <div class="mt-8"><div class="sf-ad" data-ad-variant="banner"></div></div>
   </div>
 
   <footer class="mt-auto border-t border-sky-100/90 bg-white/60 backdrop-blur-sm py-7">

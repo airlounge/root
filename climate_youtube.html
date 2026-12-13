@@ -124,6 +124,7 @@
     .doc-card:hover .doc-play { opacity: 1; transform: scale(1); }
     @media (prefers-reduced-motion: reduce) { .doc-inner, .doc-photo, .doc-veil { transition: none; } }
   </style>
+  <script src="js/ads.js" defer></script>
 </head>
 
 <body class="relative min-h-screen flex flex-col antialiased selection:bg-sky-200/70 selection:text-sky-900 overflow-x-hidden">
@@ -175,7 +176,8 @@
       <span id="docCount" class="ml-auto text-xs font-semibold text-slate-500"></span>
     </section>
 
-    <main id="docGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></main>
+    <main id="docGrid" data-ad-cards="2" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></main>
+    <div class="mt-8"><div class="sf-ad" data-ad-variant="banner"></div></div>
     <p class="mt-6 text-[11px] text-slate-400">영상과 썸네일의 저작권은 각 방송사·채널에 있으며, 카드를 누르면 공식 유튜브 영상으로 이동합니다.</p>
   </div>
 
