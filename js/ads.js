@@ -17,7 +17,7 @@
   var ADSENSE_CLIENT = 'ca-pub-3572177244610952';
   var ADSENSE_SLOT = '1835023282'; // 반응형 디스플레이 단위: 칸 크기에 맞춰 정확한 크기로 채움
   var MAX_ADS = 3;
-  var CARD_POSITIONS = [4, 11];
+  var CARD_EVERY = 4; // 카드 4개마다 광고 타일 1개 (카드 광고는 개수 제한 없음)
   var BETWEEN_POSITIONS = [2, 6];
 
   var clientOk = /^ca-pub-\d{16}$/.test(ADSENSE_CLIENT);
@@ -50,14 +50,14 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
 
-  function count() { return document.querySelectorAll('.sf-ad.sf-ad-on').length; }
+  function count() { return document.querySelectorAll('.sf-ad.sf-ad-on:not([data-ad-variant="card"])').length; }
 
   function fill(el) {
     if (el.classList.contains('sf-ad-on')) return;
-    if (count() >= MAX_ADS) { el.style.display = 'none'; return; }
+    var card = el.getAttribute('data-ad-variant') === 'card';
+    if (!card && count() >= MAX_ADS) { el.style.display = 'none'; return; }
     el.classList.add('sf-ad-on');
     el.setAttribute('aria-label', '광고');
-    var card = el.getAttribute('data-ad-variant') === 'card';
     if (card) {
       // 옆 카드와 같은 높이의 타일로 맞춘다 (광고가 줄 높이를 늘리지 않게)
       var ref = el.previousElementSibling || el.nextElementSibling;
@@ -85,17 +85,15 @@
   }
 
   function placeCards(box) {
-    var want = parseInt(box.getAttribute('data-ad-cards'), 10) || 0;
     if (box.querySelector('.sf-ad')) return;
     var items = gridItems(box);
-    CARD_POSITIONS.slice(0, want).forEach(function (pos) {
+    for (var pos = CARD_EVERY; pos < items.length; pos += CARD_EVERY) (function (pos) {
       var after = items[pos - 1];
-      if (!after || !items[pos]) return;
       var ad = document.createElement('div');
       ad.className = 'sf-ad'; ad.setAttribute('data-ad-variant', 'card');
       after.parentNode.insertBefore(ad, after.nextSibling);
       fill(ad);
-    });
+    })(pos);
   }
 
   function placeBetween(box) {
