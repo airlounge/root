@@ -15,7 +15,7 @@
  * ========================================================================= */
 (function () {
   var ADSENSE_CLIENT = 'ca-pub-3572177244610952';
-  var ADSENSE_SLOT = '1835023282';
+  var ADSENSE_SLOT = '5818462335';
   var MAX_ADS = 3;
   var CARD_POSITIONS = [4, 11];
   var BETWEEN_POSITIONS = [2, 6];
@@ -39,7 +39,7 @@
     '.sf-ad{display:block;position:relative;box-sizing:border-box;background:rgba(255,255,255,.92);border:1px solid #e0f2fe;border-radius:1rem;box-shadow:0 8px 24px rgba(14,116,144,.06);overflow:hidden;font-family:inherit}',
     '.sf-ad::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#38bdf8,#7dd3fc,#a3e635);opacity:.55}',
     '.sf-ad-label{position:absolute;top:10px;right:12px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.06em;color:#94a3b8;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:6px}',
-    '.sf-ad-inner{padding:14px 14px 12px}',
+    '.sf-ad-inner{padding:14px 14px 12px;text-align:center}',
     '.sf-ad[data-ad-variant="banner"]{margin:0 0 2rem}',
     '.sf-ad[data-ad-variant="banner"] .sf-ad-inner{min-height:100px}',
     '.sf-ad[data-ad-variant="card"]{height:100%}',
@@ -58,7 +58,7 @@
     el.classList.add('sf-ad-on');
     el.setAttribute('aria-label', '광고');
     var body = live
-      ? '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ADSENSE_CLIENT + '" data-ad-slot="' + ADSENSE_SLOT + '" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+      ? '<ins class="adsbygoogle" style="display:inline-block;width:260px;height:260px" data-ad-client="' + ADSENSE_CLIENT + '" data-ad-slot="' + ADSENSE_SLOT + '"></ins>'
       : '<div class="sf-ad-preview">광고 자리</div>';
     el.innerHTML = '<span class="sf-ad-label">광고</span><div class="sf-ad-inner">' + body + '</div>';
     if (live) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} }
