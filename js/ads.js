@@ -15,7 +15,7 @@
  * ========================================================================= */
 (function () {
   var ADSENSE_CLIENT = 'ca-pub-3572177244610952';
-  var ADSENSE_SLOT = '5818462335';
+  var ADSENSE_SLOT = '1835023282'; // 반응형 디스플레이 단위: 칸 크기에 맞춰 정확한 크기로 채움
   var MAX_ADS = 3;
   var CARD_POSITIONS = [4, 11];
   var BETWEEN_POSITIONS = [2, 6];
@@ -39,13 +39,13 @@
     '.sf-ad{display:block;position:relative;box-sizing:border-box;background:rgba(255,255,255,.92);border:1px solid #e0f2fe;border-radius:1rem;box-shadow:0 8px 24px rgba(14,116,144,.06);overflow:hidden;font-family:inherit}',
     '.sf-ad::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#38bdf8,#7dd3fc,#a3e635);opacity:.55}',
     '.sf-ad-label{position:absolute;top:10px;right:12px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.06em;color:#94a3b8;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:6px}',
-    '.sf-ad-inner{padding:14px 14px 12px;text-align:center}',
+    '.sf-ad-inner{padding:10px;display:flex;align-items:center;justify-content:center;text-align:center}',
     '.sf-ad[data-ad-variant="banner"]{margin:0 0 2rem}',
-    '.sf-ad[data-ad-variant="banner"] .sf-ad-inner{min-height:100px}',
-    '.sf-ad[data-ad-variant="card"]{height:100%}',
-    '.sf-ad[data-ad-variant="card"] .sf-ad-inner{min-height:9.5rem}',
+    '.sf-ad[data-ad-variant="banner"] .sf-ad-inner{height:110px}',
+    '.sf-ad[data-ad-variant="card"]{display:flex;flex-direction:column;align-self:stretch;min-height:0}',
+    '.sf-ad[data-ad-variant="card"] .sf-ad-inner{flex:1;min-height:0;overflow:hidden}',
     '.sf-ad[data-ad-variant="banner"].sf-ad-between{margin:0}',
-    '.sf-ad-preview{display:flex;align-items:center;justify-content:center;height:100%;min-height:inherit;border:2px dashed #bae6fd;border-radius:.75rem;color:#7dd3fc;font-size:13px;font-weight:700}'
+    '.sf-ad-preview{display:flex;align-items:center;justify-content:center;border:2px dashed #bae6fd;border-radius:.75rem;color:#7dd3fc;font-size:13px;font-weight:700;box-sizing:border-box}'
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -57,10 +57,21 @@
     if (count() >= MAX_ADS) { el.style.display = 'none'; return; }
     el.classList.add('sf-ad-on');
     el.setAttribute('aria-label', '광고');
-    var body = live
-      ? '<ins class="adsbygoogle" style="display:inline-block;width:260px;height:260px" data-ad-client="' + ADSENSE_CLIENT + '" data-ad-slot="' + ADSENSE_SLOT + '"></ins>'
-      : '<div class="sf-ad-preview">광고 자리</div>';
-    el.innerHTML = '<span class="sf-ad-label">광고</span><div class="sf-ad-inner">' + body + '</div>';
+    var card = el.getAttribute('data-ad-variant') === 'card';
+    if (card) {
+      // 옆 카드와 같은 높이의 타일로 맞춘다 (광고가 줄 높이를 늘리지 않게)
+      var ref = el.previousElementSibling || el.nextElementSibling;
+      var h = ref ? ref.offsetHeight : 0;
+      el.style.height = Math.max(h, 140) + 'px';
+    }
+    el.innerHTML = '<span class="sf-ad-label">광고</span><div class="sf-ad-inner"></div>';
+    var inner = el.querySelector('.sf-ad-inner');
+    var w = Math.floor(inner.clientWidth - 20), ih = Math.floor(inner.clientHeight - 20);
+    if (w < 120 || ih < 50) { w = Math.max(w, 120); ih = Math.max(ih, 50); }
+    var size = 'width:' + w + 'px;height:' + ih + 'px';
+    inner.innerHTML = live
+      ? '<ins class="adsbygoogle" style="display:inline-block;' + size + '" data-ad-client="' + ADSENSE_CLIENT + '" data-ad-slot="' + ADSENSE_SLOT + '"></ins>'
+      : '<div class="sf-ad-preview" style="' + size + '">광고 자리</div>';
     if (live) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} }
   }
 
