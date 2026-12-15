@@ -102,6 +102,8 @@
     e.preventDefault();
   });
 </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3572177244610952"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <hr />
@@ -196,6 +198,18 @@ sin(60deg)=   0.86602540
 </code></pre>
 <p>하나의 소스코드 파일 안에 <code>module</code>과 <code>program</code>을 함께 배치하여 컴파일하면, 컴파일러는 의존성 구조에 따라 <code>module</code>을 먼저 컴파일한 뒤 이를 참조하는 <code>program</code> 영역을 그 다음에 빌드한다. </p>
 <p>모듈 내부에서 외부로부터 가져온 <code>real64</code> 타입을 <code>public :: real64</code> 구문을 통해 다시 외부로 공개했다. 이처럼 다른 모듈에서 가져온 식별자 이름을 재공개하면, 이를 호출하는 메인 프로그램 측에서는 <code>iso_fortran_env</code> 모듈을 번거롭게 직접 불러올 필요 없이 <code>constants_mod</code> 하나만 참조하는 것만으로 데이터 정밀도 설정(<code>real64</code>)까지 한 번에 해결할 수 있어 코드가 간결해진다.</p>
+<div class="sf-book-ad" style="margin:2.5em 0 1.5em;">
+<!-- 디피광고(상단)1 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-3572177244610952"
+     data-ad-slot="1163999430"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
 <hr />
 <blockquote>
 <p>[!important] <big> <font color="green"> 12.2 식별자 충돌 방지와 이름 변경(rename) 기법 </font></big></p>
@@ -251,6 +265,18 @@ c_light =   2.9979E+08
 컴파일러는 각 모듈을 빌드할 때 참조하는 상대방 모듈의 컴파일 결과물(<code>.mod</code> 파일)이 먼저 만들어져 있어야 할 것을 요구하는데, 순환 참조는 두 모듈이 서로를 기다리는 교착 상태에 빠지게 된다. </p>
 <p>이를 해결하려면, 두 모듈이 공통으로 참조하는 상수나 자료형을 분리하여 제3의 독립된 모듈(예: <code>common_types_mod</code>)로 만들어 둔다.  그 후 모듈 A와 모듈 B가 각각 이 제3의 모듈을 <code>use</code> 하도록 한다.</p>
 </blockquote>
+<div class="sf-book-ad" style="margin:2.5em 0 1.5em;">
+<!-- 디피광고(상단)1 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-3572177244610952"
+     data-ad-slot="1163999430"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
 <hr />
 <blockquote>
 <p>[!important] <big> <font color="green"> 12.3 public, private 그리고 캡슐화 </font></big></p>
@@ -380,6 +406,18 @@ Error: Symbol 'count' at (1) has no IMPLICIT type
 </code></pre>
 <p>변수 <code>count</code>가 모듈 내부에서 <code>private</code> 속성으로 선언되어 있기 때문에, 메인 프로그램에서 <code>use counter_mod</code> 문장으로 모듈을 불러오더라도 식별자 <code>count</code>는 현재 프로그램 안으로 들어오지 못한다.</p>
 <p>결과적으로 메인 프로그램 입장에서는 <code>count</code>라는 변수가 아예 존재하지 않는 상태가 되며, <code>count</code>는 자료형이 지정되지 않은 선언으로 판정되어 컴파일 단계에서 차단된다. 결과적으로, 캡슐화 장벽이 내부 상태 정보를 안전하게 보호하였다. </p>
+<div class="sf-book-ad" style="margin:2.5em 0 1.5em;">
+<!-- 디피광고(상단)1 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-3572177244610952"
+     data-ad-slot="1163999430"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
 <hr />
 <blockquote>
 <p>[!important] <big> <font color="green"> 12.4 모듈 변수와 contains </font></big></p>
@@ -604,6 +642,18 @@ plt.show()
 </code></pre>
 <p>아래 그림에서 수치 적분 곡선이 최대 오차는 약 8.3×10⁻⁵ 로 sin(x) 곡선과 거의 일치한다. 적분 루틴은 <code>calculus_mod</code> 안에 있고 주 프로그램은 그것을 가져다 쓰기만 한다. </p>
 <p>![[Pasted image 20260714113647.png]]</p>
+<div class="sf-book-ad" style="margin:2.5em 0 1.5em;">
+<!-- 디피광고(상단)1 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-3572177244610952"
+     data-ad-slot="1163999430"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
 <hr />
 <blockquote>
 <p>[!important] <big><font color="crimson"> 오류 학습 </font></big> <big><font color="green">  </font></big></p>
