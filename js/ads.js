@@ -20,8 +20,19 @@
   var CARD_POSITIONS = [4, 11];
   var BETWEEN_POSITIONS = [2, 6];
 
-  var live = /^ca-pub-\d{16}$/.test(ADSENSE_CLIENT) && /^\d{6,}$/.test(ADSENSE_SLOT);
+  var clientOk = /^ca-pub-\d{16}$/.test(ADSENSE_CLIENT);
+  var live = clientOk && /^\d{6,}$/.test(ADSENSE_SLOT);
   var preview = /[?&]adpreview\b/.test(location.search);
+
+  // 자동 광고: 게시자 ID만 있으면 모든 페이지에 애드센스 스크립트를 넣는다 (슬롯 ID 불필요)
+  if (clientOk && !document.querySelector('script[src*="adsbygoogle.js"]')) {
+    var s = document.createElement('script');
+    s.async = true; s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
+    document.head.appendChild(s);
+  }
+
+  // 카드/배너 광고 자리: 디스플레이 광고 단위 슬롯 ID가 있어야 표시
   if (!live && !preview) return;
 
   var css = [
@@ -38,12 +49,6 @@
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  if (live && !document.querySelector('script[src*="adsbygoogle.js"]')) {
-    var s = document.createElement('script');
-    s.async = true; s.crossOrigin = 'anonymous';
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
-    document.head.appendChild(s);
-  }
 
   function count() { return document.querySelectorAll('.sf-ad.sf-ad-on').length; }
 
