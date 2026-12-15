@@ -69,10 +69,18 @@
                     <span class="block text-[11px] font-medium text-slate-500 leading-tight">Meteorology · Climate × AI Interactive</span>
                 </div>
             </div>
-            <div class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
-                <a href="https://aeir.tistory.com" class="hover:text-blue-600 transition">기상·기후 강의노트</a>
-                <a href="https://skyfolder.github.io/about.html" class="hover:text-blue-600 transition">ABOUT</a>
-                
+            <div class="flex items-center gap-6 text-sm font-medium text-slate-600">
+                <div class="hidden md:flex space-x-6">
+                    <a href="https://aeir.tistory.com" class="hover:text-blue-600 transition">기상·기후 강의노트</a>
+                    <a href="https://skyfolder.github.io/about.html" class="hover:text-blue-600 transition">ABOUT</a>
+                </div>
+                <!-- 방문자수: aeir.tistory.com 카운터를 .github/workflows/visitors.yml 이 30분마다 data 브랜치 visitors.json 으로 복사 -->
+                <div id="visitor-count" class="hidden items-center gap-2 rounded-full border border-sky-200 bg-gradient-to-r from-sky-50 to-lime-50 px-3 py-1 text-xs text-slate-600 shadow-sm" title="aeir.tistory.com 방문자수">
+                    <i class="fa-solid fa-user-group text-sky-500"></i>
+                    <span>Today <b id="visitor-today" class="font-bold text-slate-800"></b></span>
+                    <span class="text-slate-300">|</span>
+                    <span>Total <b id="visitor-total" class="font-bold text-slate-800"></b></span>
+                </div>
             </div>
         </div>
     </nav>
@@ -437,6 +445,20 @@
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 3000);
         }
+    </script>
+    <script>
+        // 방문자수 (aeir.tistory.com과 같은 값). 불러오지 못하면 배지를 숨긴 채로 둔다.
+        fetch('https://raw.githubusercontent.com/skyfolder/skyfolder.github.io/data/visitors.json?t=' + Date.now())
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(d => {
+                if (typeof d.total !== 'number' || typeof d.today !== 'number') return;
+                document.getElementById('visitor-today').textContent = d.today.toLocaleString('ko-KR');
+                document.getElementById('visitor-total').textContent = d.total.toLocaleString('ko-KR');
+                const box = document.getElementById('visitor-count');
+                box.classList.remove('hidden');
+                box.classList.add('flex');
+            })
+            .catch(() => {});
     </script>
 </body>
 </html>

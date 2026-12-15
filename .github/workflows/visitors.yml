@@ -1,0 +1,36 @@
+# Copies the aeir.tistory.com visitor counter into visitors.json on the `data` branch
+# (one force-pushed commit, so main's history stays clean). index.html reads it.
+name: Sync visitor count
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: visitors
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Fetch counter
+        run: |
+          mkdir -p /tmp/out
+          python3 .github/scripts/fetch_visitors.py /tmp/out/visitors.json
+      - name: Publish to data branch
+        run: |
+          cd /tmp/out
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add visitors.json
+          git commit -q -m "Update visitor count"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
