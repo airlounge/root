@@ -15,7 +15,7 @@
  * ========================================================================= */
 (function () {
   var ADSENSE_CLIENT = 'ca-pub-3572177244610952';
-  var ADSENSE_SLOT = '';
+  var ADSENSE_SLOT = '1835023282';
   var MAX_ADS = 3;
   var CARD_POSITIONS = [4, 11];
   var BETWEEN_POSITIONS = [2, 6];
