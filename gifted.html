@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>과학영재원 프로젝트 | Skyfolder</title>
   <!-- SEO -->
-  <meta name="description" content="부산대학교 과학영재교육원 대기과학 프로젝트: 연도별 연구 주제와 초록, 발표 자료를 소개합니다." />
+  <meta name="description" content="대학부설 과학영재교육원 대기과학 프로젝트: 연도별 연구 주제와 초록, 발표 자료를 소개합니다." />
   <link rel="canonical" href="https://skyfolder.github.io/gifted.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Skyfolder" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="과학영재원 프로젝트" />
-  <meta property="og:description" content="부산대학교 과학영재교육원 대기과학 프로젝트: 연도별 연구 주제와 초록, 발표 자료를 소개합니다." />
+  <meta property="og:description" content="대학부설 과학영재교육원 대기과학 프로젝트: 연도별 연구 주제와 초록, 발표 자료를 소개합니다." />
   <meta property="og:url" content="https://skyfolder.github.io/gifted.html" />
   <meta name="twitter:card" content="summary" />
 
@@ -80,14 +80,6 @@
     .pub-card:hover {
       border-color: #7dd3fc;
       box-shadow: 0 14px 30px rgba(2, 132, 199, 0.10), 0 4px 12px rgba(132, 204, 22, 0.08);
-    }
-
-    /* Gallery figure hover */
-    .gallery-item img {
-      transition: transform 0.35s ease;
-    }
-    .gallery-item:hover img {
-      transform: scale(1.025);
     }
 
     /* Subtle pulse for NEW badge */
@@ -161,7 +153,7 @@
           과학영재원 프로젝트
         </h1>
         <p class="mt-2 text-base sm:text-lg font-semibold text-[#0369a1]">
-          부산대학교 과학영재교육원
+          대학부설 과학영재교육원
         </p>
         <p class="mt-2 text-base sm:text-lg text-[#334e68] leading-relaxed">
           연도별 기상·대기 데이터 분석 프로젝트와 발표·논문·코드 자료
@@ -169,8 +161,8 @@
       </div>
     </header>
 
-    <!-- KPI Summary Bar (4 Cards) -->
-    <section aria-label="영재원 프로젝트 요약" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-9">
+    <!-- KPI Summary Bar (2 Cards) -->
+    <section aria-label="영재원 프로젝트 요약" class="grid grid-cols-2 gap-3.5 sm:gap-4 mb-9">
       <!-- KPI 1: Projects -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
         <div class="min-w-0">
@@ -203,37 +195,6 @@
         </div>
       </div>
 
-      <!-- KPI 3: Code -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <p class="text-xs font-semibold text-slate-500">분석 코드</p>
-          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f766e] tracking-tight tabular-nums">
-            <span id="kpiCode">-</span><span class="text-base font-semibold text-teal-500 ml-0.5">개</span>
-          </p>
-          <p class="mt-1 text-[11px] font-medium text-slate-500">Python · 데이터 분석</p>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-[#ccfbf1] text-[#0f766e] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-          </svg>
-        </div>
-      </div>
-
-      <!-- KPI 4: Figures -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e0f2fe] shadow-sky-soft flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <p class="text-xs font-semibold text-slate-500">결과 그림</p>
-          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#3f6212] tracking-tight tabular-nums">
-            <span id="kpiImages">-</span><span class="text-base font-semibold text-[#65a30d] ml-0.5">장</span>
-          </p>
-          <p class="mt-1 text-[11px] font-medium text-slate-500">클릭하면 크게 보기</p>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-[#ecfccb] text-[#3f6212] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        </div>
-      </div>
     </section>
 
     <!-- Interactive Controls Bar -->
@@ -277,22 +238,6 @@
     </div>
   </footer>
 
-  <!-- Image Lightbox -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0f2942]/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
-    <div class="relative max-w-5xl w-full">
-      <button id="lightboxClose" type="button" aria-label="닫기" class="absolute -top-11 right-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/90 text-[#0f2942] text-xs font-bold shadow hover:bg-white transition-colors">
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-        닫기
-      </button>
-      <div class="bg-white rounded-2xl overflow-hidden shadow-2xl border border-sky-100">
-        <img id="lightboxImg" src="" alt="" class="w-full max-h-[78vh] object-contain bg-sky-50/40" />
-        <p id="lightboxCaption" class="px-5 py-3 text-sm font-semibold text-[#0f2942] border-t border-sky-100"></p>
-      </div>
-    </div>
-  </div>
-
   <!-- Application Script -->
   <script>
     /**
@@ -303,8 +248,7 @@
 
     /**
      * 연도별 영재원 프로젝트 데이터
-     * - images: 결과 그림 (파일명, 설명)
-     * - files : type 'ppt' | 'pdf' | 'code'
+         * - files : type 'ppt' | 'pdf' | 'code'
      */
     const PROJECTS = [
       {
@@ -312,7 +256,6 @@
         students: 5,
         title: '기상학적 요소의 시공간 분포 관측 및 분석',
         abstract: '부산 지역 대기권의 기상학적 요소를 직접 관측하여 시공간 분포를 분석하고 그 발생 원인을 밝히고자 하였다. 2018년 6월 9일 라디오존데를 띄워 기압, 기온, 습도, 풍향·풍속의 연직 분포를 측정하고, 창원기상대 존데 관측 자료 및 기상청 자료와 비교 분석하였다.',
-        images: [],
         files: [
           { type: 'ppt', label: '발표 자료', href: '../files/gifted_2018_presentation.pdf', badge: 'PDF' }
         ]
@@ -322,7 +265,6 @@
         students: 5,
         title: '토양 매질 온도 차이와 도시 열섬과의 관계',
         abstract: '도시열섬현상의 원인으로 예상되는 인공피복 중 아스팔트, 콘크리트, 나지, 잔디 등 다양한 토양 매질에서 지표면과 상부의 온도 차이를 측정하였다. 2019년 8월 3일 약 12시간 동안 부산대학교 내 각 매질에서 지표면 온도와 0.25 m, 1.5 m 높이의 기온을 관측하고, 시간과 높이에 따른 일변화 특성을 분석하였다.',
-        images: [],
         files: [
           { type: 'ppt', label: '발표 자료', href: '../files/gifted_2019_presentation.pdf', badge: 'PDF' }
         ],
@@ -336,7 +278,6 @@
         students: 5,
         title: '공기정화 식물들의 실내 대기질 개선 능력에 대한 정량적 실험',
         abstract: '공기정화 식물로 알려진 스킨답서스, 산세베리아, 스파티필럼이 실내 미세먼지를 얼마나 줄이는지 정량적으로 비교하였다. 4시간의 실험 동안 스킨답서스가 미세먼지의 99.1%, 산세베리아가 94.8%, 스파티필럼이 93.7%를 감소시켜, 스킨답서스의 공기정화 효율이 가장 높게 나타났다.',
-        images: [],
         files: [],
         paper: {
           title: '공기정화 식물들의 실내 대기질 개선 능력에 대한 정량적 실험',
@@ -348,7 +289,6 @@
         students: 5,
         title: 'COVID-19 전후의 부산시 대기질 변화 경향',
         abstract: 'COVID-19 전후 부산시 관측소의 SO2, NO2, O3, PM10 월평균 농도를 비교하여 대기오염물질 농도의 변화 경향과 지역별 특성을 분석하고, 풍속과 기온 등 기상 요소와의 상관관계를 살펴보았다.',
-        images: [],
         files: [
           { type: 'ppt', label: '발표 자료', href: '../files/gifted_2021_presentation.pdf', badge: 'PDF' }
         ]
@@ -358,7 +298,6 @@
         students: 5,
         title: '머신러닝 알고리즘을 활용한 안개 유무 예측',
         abstract: '내륙 안개 최다발 지역인 안동의 2016–2021년 기상관측 자료로 한 시간 후 안개와 박무의 존재 유무를 예측하였다. 나이브 베이즈와 의사결정나무 모델을 오차행렬로 평가한 결과, 목측에 의한 기상현상번호가 예측 성능에 큰 영향을 미치는 것으로 나타났다.',
-        images: [],
         files: [
           { type: 'ppt', label: '발표 자료', href: '../files/gifted_2022_presentation.pdf', badge: 'PDF' }
         ],
@@ -372,7 +311,6 @@
         students: 5,
         title: '엘리뇨·라니냐 감시구역과 우리나라 곡창지대 사이의 온도 상관관계',
         abstract: '태평양 엘리뇨·라니냐 감시구역(nino 1+2, nino 3, nino 3.4)의 해수면 온도 변화가 우리나라 곡창지대에 미치는 영향을 알아보고자, 1982년 1월부터 2023년 3월까지의 월평균 자료로 군산, 전주, 부안, 부여, 정읍 농경지 기온과의 상관관계를 비교하였다. 농경지 기온은 nino 1+2 구역과 가장 높은 음의 상관관계를 보였다.',
-        images: [],
         files: [
           { type: 'ppt', label: '발표 자료', href: '../files/gifted_2023_presentation.pdf', badge: 'PDF' }
         ],
@@ -386,7 +324,6 @@
         students: 5,
         title: '웹 시뮬레이터를 이용한 해수면 상승에 따른 부산 지역 침수 예측',
         abstract: '해수면 상승이 부산항과 마린시티에 미치는 영향을 현장 답사로 파악하고, 웹 기반 수치 시뮬레이터로 미래 해수면 상승에 따른 침수를 예측하였다. 시뮬레이션 결과 2150년에는 부산 해안가 지역의 상당 부분이 침수될 것으로 예측되었으며, 방파제와 수로 박스 보강 등 침수 대비가 필요한 것으로 판단되었다.',
-        images: [],
         files: [],
         paper: {
           title: '웹 시뮬레이터를 이용한 해수면 상승에 따른 부산 지역 침수 예측',
@@ -396,34 +333,25 @@
       {
         year: 2025,
         students: 5,
-        title: '화성이주 타당성 조사를 위한 큐리오시티 관측 데이터 중 기상요소 분석',
-        abstract: '행성 이주를 위한 화성 대기환경 탐사의 사전 연구로서 화성 대기 관측 자료를 분석하였다.',
-        images: [
-          { src: '2025_edr_map.jpg', alt: '2025 와동소산율(EDR) 분석 결과' },
-          { src: '2025_uam_safety.jpg', alt: '2025 UAM 고도별 안전성 분석' }
-        ],
-        files: [
-          { type: 'ppt', label: 'PPT 자료', href: '2025_presentation.pptx' },
-          { type: 'pdf', label: '논문 자료', href: '2025_report.pdf' },
-          { type: 'code', label: 'PDS 분석 코드', href: '2025_rems.zip' }
-        ]
+        title: '화성이주 타당성 조사를 위한 큐리오시티 관측 데이터 기상요소 분석',
+        abstract: 'NASA 큐리오시티 탐사선의 REMS 장비가 관측한 Sol 1–1621의 기온, 상대 습도, 기압 자료를 계절별로 분석하여 화성 이주의 타당성을 살펴보았다. 화성은 여름 평균 약 -41.5℃, 겨울 평균 약 -60.7℃로 매우 춥고 건조하며, 기압은 지구 해면기압의 약 0.7%에 불과해 사람이 살기에 적합하지 않은 환경으로 나타났다.',
+        files: [],
+        paper: {
+          title: '화성이주 타당성 조사를 위한 큐리오시티 관측 데이터 기상요소 분석',
+          abstract: '본 연구에서는 지구의 여러 문제 때문에 인류가 화성으로 이주할 가능성을 알아보기 위해 화성 대기 환경을 살펴보기 위해, NASA의 Curiosity 탐사선에 있는 REMS (Rover Environmental Monitoring Station) 장비가 측정한 Sol 1부터 1621까지의 기온, 상대 습도, 기압 데이터를 분석하였다. 엑셀 프로그램을 이용해 화성의 계절별 (봄, 여름, 가을, 겨울) 평균, 최대값, 최소값, 그리고 표준편차를 계산하였다. 분석 결과, 화성의 기온은 여름에 평균 약 -41.5℃, 겨울에 평균 약 -60.7℃로 아주 춥고 변화가 심하였다. 상대 습도는 여름에 평균 2.8%, 겨울에 평균 6.7%로 매우 건조했다. 기압은 지구 바다 높이의 기압보다 약 0.7% 정도로 매우 낮고 공기가 희박했다. 계절에 따라 대기 중 CO2의 얼음이 기체로 변하거나 (승화) 기체가 얼음으로 변하는 (응축) 현상이 기압을 바꾸는 중요한 원인으로 추정된다. 이러한 화성의 대기 환경은 사람이 살기에 적합하지 않다. 하지만 산소를 만드는 MOXIE 같은 기술로 사람이 살 수 있는 환경을 만들려는 연구가 진행되고 있다. 본 연구는 앞으로 화성 기후를 더 잘 이해하고, 미래에 화성을 탐사하거나 이주할 계획을 세우는 데 중요한 판단 자료로 사용될 수 있다.'
+        }
       },
       {
         year: 2026,
         students: 4,
         isNew: true,
-        title: 'ASIA-AQ 항공 관측과 플럭스 타워 연동 분석',
-        abstract: '본 연구는 2024년 ASIA-AQ 캠페인 데이터를 바탕으로 수행되었다. NASA DC-8 항공 관측 트랙과 보성 플럭스 타워의 지상 관측 데이터를 좌표 기반으로 매칭하여, 고도별 대기 질 및 이산화탄소(CO2) 플럭스 변화를 입체적으로 규명하였다.',
-        images: [
-          { src: '2026_asia_aq_track.jpg', alt: '2026 ASIA-AQ 비행 트랙 매칭' },
-          { src: '2026_flux_comparison.jpg', alt: '2026 지상 및 항공 관측 비교' }
-        ],
-        files: [
-          { type: 'ppt', label: 'PPT 자료', href: '2026_presentation.pptx' },
-          { type: 'pdf', label: '논문 자료', href: '2026_report.pdf' },
-          { type: 'code', label: 'DC-8 궤적 좌표 매칭 코드', href: '2026_track_matching.py' },
-          { type: 'code', label: '다중 고도 플럭스 분석 코드', href: '2026_flux_analysis.py' }
-        ]
+        title: '슈퍼엘니뇨의 발생 여부와 그 영향: 2026년 겨울을 중심으로',
+        abstract: '지구온난화 효과를 보정한 상대적 엘니뇨 지수(RONI)의 1950년–2026년 8월 월별 자료에 마르코프 체인, 유사사례법, ARIMA, 다중선형회귀의 네 가지 통계 기법을 적용하여 2026년 하반기와 겨울철 슈퍼엘니뇨 발생 가능성을 예측하였다. 네 모형 모두 강한 엘니뇨 혹은 슈퍼엘니뇨 수준의 현상이 발달할 가능성이 크다는 공통된 결과를 보였다.',
+        files: [],
+        paper: {
+          title: '슈퍼엘니뇨의 발생 여부와 그 영향: 2026년 겨울을 중심으로',
+          abstract: '본 연구는 최근 기후변화로 인해 전 세계적으로 이상기후 현상이 빈발하는 상황에서, 2026년 하반기 및 겨울철 슈퍼엘니뇨 발생 가능성과 그 강도를 다각적으로 예측하고자 진행되었다. 기존의 엘니뇨 감시 지표인 ONI(Oceanic Niño Index)는 지구온난화에 따른 해수면 온도 상승 효과를 온전히 반영하지 못하는 한계가 있다. 이를 극복하기 위해 본 연구에서는 장기적인 해양 온도 상승 경향을 보정한 상대적 엘니뇨 지수인 RONI(Relative Oceanic Niño Index)를 핵심 분석 지표로 채택하여 예측의 정확도를 높이고자 하였다. 신뢰성 있는 기후 예측을 위해 1950년부터 2026년 8월까지의 월별 RONI 시계열 데이터를 수집하였고, 이를 기반으로 마르코프 체인, 유사사례법, ARIMA, 다중선형회귀라는 네 가지 통계적 예측 기법을 융합하여 교차 검증을 수행하였다. 마르코프 체인 분석 결과, 2026년 12월까지 엘니뇨 상태가 지속될 확률이 세 가지 기후 상태(엘니뇨, 중립, 라니냐) 중 가장 높게 도출되었다. 네 가지 통계 모형은 모두 2026년 하반기에서 겨울에 걸쳐 강한 엘니뇨, 혹은 슈퍼엘니뇨 수준의 기상 현상이 발달할 가능성이 크다는 공통된 결과를 보였다. 본 연구는 단일 모델에 의존하지 않고 다양한 통계 분석 기법을 융합하여 기상 예측의 객관성을 확보했다는 데 의의가 있다.'
+        }
       }
     ];
 
@@ -457,10 +385,6 @@
     const yearTabsEl = document.getElementById('yearTabs');
     const resultCountEl = document.getElementById('resultCount');
     const projectContainerEl = document.getElementById('projectContainer');
-    const lightboxEl = document.getElementById('lightbox');
-    const lightboxImgEl = document.getElementById('lightboxImg');
-    const lightboxCaptionEl = document.getElementById('lightboxCaption');
-    const lightboxCloseEl = document.getElementById('lightboxClose');
 
     function escapeHTML(str) {
       if (!str) return '';
@@ -484,8 +408,6 @@
       const allFiles = PROJECTS.flatMap((p) => p.files);
       const pptCount = allFiles.filter((f) => f.type === 'ppt').length;
       const pdfCount = allFiles.filter((f) => f.type === 'pdf').length + PROJECTS.filter((p) => p.paper).length;
-      const codeCount = allFiles.filter((f) => f.type === 'code').length;
-      const imageCount = PROJECTS.reduce((n, p) => n + p.images.length, 0);
       const range = `${Math.min(...years)} – ${Math.max(...years)}`;
 
       const studentCount = PROJECTS.reduce((n, p) => n + (p.students || 0), 0);
@@ -495,8 +417,6 @@
       document.getElementById('heroRange').textContent = range;
       document.getElementById('kpiDocs').textContent = pptCount + pdfCount;
       document.getElementById('kpiDocsSub').textContent = `PPT ${pptCount} · 논문 ${pdfCount}`;
-      document.getElementById('kpiCode').textContent = codeCount;
-      document.getElementById('kpiImages').textContent = imageCount;
     }
 
     /**
@@ -548,24 +468,6 @@
     function createProjectCard(proj, index, showNav) {
       const newBadge = proj.isNew
         ? `<span class="badge-new-pulse inline-flex items-center px-2 py-0.5 rounded-full bg-gradient-to-r from-[#38bdf8] to-[#84cc16] text-white text-[10px] font-extrabold tracking-wider">NEW</span>`
-        : '';
-
-      const galleryCols = proj.images.length > 1 ? 'sm:grid-cols-2' : 'sm:grid-cols-1 max-w-2xl';
-      const galleryHTML = proj.images.length
-        ? `
-          <div class="mt-5 grid grid-cols-1 ${galleryCols} gap-4">
-            ${proj.images.map((img) => `
-              <figure class="gallery-item group rounded-2xl overflow-hidden border border-sky-100 bg-sky-50/40">
-                <button type="button" data-lightbox-src="${escapeHTML(assetPath(img.src))}" data-lightbox-alt="${escapeHTML(img.alt)}"
-                  class="block w-full overflow-hidden cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-sky-300/60" aria-label="${escapeHTML(img.alt)} 크게 보기">
-                  <img src="${escapeHTML(assetPath(img.src))}" alt="${escapeHTML(img.alt)}" loading="lazy" class="w-full h-auto" />
-                </button>
-                <figcaption class="px-3.5 py-2.5 text-xs font-medium text-slate-500 border-t border-sky-100 bg-white">
-                  ${escapeHTML(img.alt)}
-                </figcaption>
-              </figure>
-            `).join('')}
-          </div>`
         : '';
 
       const filesHTML = proj.files.map((f) => {
@@ -653,8 +555,6 @@
               <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">${escapeHTML(proj.abstract)}</p>
             </div>
 
-            ${galleryHTML}
-
             <!-- Downloads -->
             <div class="mt-5 pt-4 border-t border-sky-100/75">
               <p class="text-[11px] font-bold text-slate-500 tracking-wider mb-2.5">자료 내려받기</p>
@@ -700,69 +600,15 @@
     }
 
     /**
-     * Image fallback, lightbox and prev/next buttons
+     * Prev/next year buttons
      */
     function bindCardEvents() {
-      projectContainerEl.querySelectorAll('figure img').forEach((img) => {
-        const showPlaceholder = () => {
-          const btn = img.closest('button');
-          if (!btn) return;
-          btn.removeAttribute('data-lightbox-src');
-          btn.classList.remove('cursor-zoom-in');
-          btn.classList.add('cursor-default');
-          btn.innerHTML = `
-            <div class="aspect-[4/3] w-full flex flex-col items-center justify-center gap-2 text-sky-400 bg-gradient-to-br from-[#e0f2fe]/70 to-[#ecfccb]/60">
-              <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span class="text-xs font-semibold text-slate-400">이미지 준비 중</span>
-            </div>`;
-        };
-        if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
-          showPlaceholder();
-        } else {
-          img.addEventListener('error', showPlaceholder, { once: true });
-        }
-      });
-
-      projectContainerEl.querySelectorAll('button[data-lightbox-src]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const src = btn.getAttribute('data-lightbox-src');
-          if (src) openLightbox(src, btn.getAttribute('data-lightbox-alt'));
-        });
-      });
-
       projectContainerEl.querySelectorAll('button[data-goto-year]').forEach((btn) => {
         btn.addEventListener('click', () => {
           selectYear(Number(btn.getAttribute('data-goto-year')), true);
         });
       });
     }
-
-    function openLightbox(src, caption) {
-      lightboxImgEl.src = src;
-      lightboxImgEl.alt = caption || '';
-      lightboxCaptionEl.textContent = caption || '';
-      lightboxEl.classList.remove('hidden');
-      lightboxEl.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-      lightboxCloseEl.focus();
-    }
-
-    function closeLightbox() {
-      lightboxEl.classList.add('hidden');
-      lightboxEl.classList.remove('flex');
-      lightboxImgEl.src = '';
-      document.body.style.overflow = '';
-    }
-
-    lightboxCloseEl.addEventListener('click', closeLightbox);
-    lightboxEl.addEventListener('click', (e) => {
-      if (e.target === lightboxEl) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !lightboxEl.classList.contains('hidden')) closeLightbox();
-    });
 
     // Initialize Application
     updateKPIs();
