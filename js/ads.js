@@ -14,7 +14,7 @@
  * 한 페이지 광고는 최대 3개로 제한합니다.
  * ========================================================================= */
 (function () {
-  var ADSENSE_CLIENT = '';
+  var ADSENSE_CLIENT = 'ca-pub-3572177244610952';
   var ADSENSE_SLOT = '';
   var MAX_ADS = 3;
   var CARD_POSITIONS = [4, 11];
