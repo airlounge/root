@@ -78,34 +78,82 @@
             display: block;
         }
 
-        /* 모바일 반응형 */
+        /* 모바일 반응형: 메뉴를 한 줄 가로 스크롤 바로 줄여 본문을 가리지 않게 */
         @media (max-width: 768px) {
-            body { flex-direction: column; }
-            nav { 
-                width: 100%; 
-                height: auto; 
-                padding: 1rem;
+            body {
+                flex-direction: column;
+                height: 100vh;
+                height: 100dvh; /* 주소창을 뺀 실제 보이는 높이 */
+            }
+            nav {
+                flex: 0 0 auto;
+                width: 100%;
+                height: auto;
+                padding: 0.6rem 0.75rem 0.5rem;
+                border-right: none;
                 border-bottom: 1px solid #ddd;
             }
-            nav a { padding: 0.5rem; display: inline-block; margin-right: 10px;}
+            nav h3 {
+                font-size: 1rem;
+                margin: 0 0 0.4rem;
+                padding-bottom: 0.3rem;
+            }
+            .nav-links {
+                display: flex;
+                flex-wrap: nowrap;
+                gap: 0.35rem;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
+            nav a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+                padding: 0.35rem 0.7rem;
+                margin: 0;
+                font-size: 0.9rem;
+                background: #fff;
+                border: 1px solid #e1e4e8;
+                border-radius: 999px;
+            }
+            nav a:hover { padding-left: 0.7rem; }
+            nav a.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
+            .content-area {
+                flex: 1 1 auto;
+                min-height: 0;
+                height: auto;
+            }
         }
+        nav a.active { color: var(--link-color); font-weight: 700; }
     </style>
 </head>
 <body>
 
     <nav>
         <h3>Boas 수리물리학</h3>
-        <a href="mathphys/boas_ch1.html" target="main-frame">1.무한급수</a>
+        <div class="nav-links">
+        <a href="mathphys/boas_ch1.html" target="main-frame" class="active">1.무한급수</a>
         <a href="mathphys/boas_ch2.html" target="main-frame">2.복소수</a>
         <a href="mathphys/boas_ch3.html" target="main-frame">3.선형대수</a>
         <a href="mathphys/boas_ch4.html" target="main-frame">4.편미분</a>
         <a href="mathphys/boas_ch5.html" target="main-frame">5.다중적분</a>
         <a href="mathphys/boas_ch6.html" target="main-frame">6.벡터해석</a>
+        </div>
     </nav>
 
     <div class="content-area">
         <iframe name="main-frame" src="mathphys/boas_ch1.html"></iframe>
     </div>
 
+    <script>
+        // 선택한 장을 강조
+        document.querySelectorAll('.nav-links a').forEach(function (a) {
+            a.addEventListener('click', function () {
+                document.querySelectorAll('.nav-links a').forEach(function (b) { b.classList.remove('active'); });
+                a.classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>
