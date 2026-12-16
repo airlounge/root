@@ -206,105 +206,77 @@ const DATA = [
     "title": "Atmospheric Environment",
     "publisher": "Elsevier",
     "category": "국제학술지",
-    "tags": [
-      "대기환경",
-      "대기화학"
-    ]
+    "url": "https://www.sciencedirect.com/journal/atmospheric-environment"
   },
   {
     "id": 2,
     "title": "Journal of Geophysical Research: Atmospheres (AGU)",
     "publisher": "AGU · Wiley",
     "category": "국제학술지",
-    "tags": [
-      "대기과학",
-      "지구물리"
-    ]
+    "url": "https://agupubs.onlinelibrary.wiley.com/journal/21698996"
   },
   {
     "id": 3,
     "title": "Elementa: Science of the Anthropocene",
     "publisher": "University of California Press",
     "category": "국제학술지",
-    "tags": [
-      "인류세",
-      "지구시스템"
-    ]
+    "url": "https://online.ucpress.edu/elementa"
   },
   {
     "id": 4,
     "title": "Atmospheric Research",
     "publisher": "Elsevier",
     "category": "국제학술지",
-    "tags": [
-      "대기과학",
-      "구름·강수"
-    ]
+    "url": "https://www.sciencedirect.com/journal/atmospheric-research"
   },
   {
     "id": 5,
     "title": "Atmospheric Chemistry and Physics",
     "publisher": "Copernicus · EGU",
     "category": "국제학술지",
-    "tags": [
-      "대기화학",
-      "대기물리"
-    ]
+    "url": "https://www.atmospheric-chemistry-and-physics.net/"
   },
   {
     "id": 6,
     "title": "Chemosphere",
     "publisher": "Elsevier",
     "category": "국제학술지",
-    "tags": [
-      "환경화학"
-    ]
+    "url": "https://www.sciencedirect.com/journal/chemosphere"
   },
   {
     "id": 7,
     "title": "Carbon Balance and Management",
     "publisher": "Springer Nature · BMC",
     "category": "국제학술지",
-    "tags": [
-      "탄소순환",
-      "탄소관리"
-    ]
+    "url": "https://cbmjournal.biomedcentral.com/"
   },
   {
     "id": 8,
     "title": "Atmosphere",
     "publisher": "MDPI",
     "category": "국제학술지",
-    "tags": [
-      "대기과학"
-    ]
+    "url": "https://www.mdpi.com/journal/atmosphere"
   },
   {
     "id": 9,
     "title": "Journal of Korea Environmental Sciences Society",
     "publisher": "한국환경과학회",
     "category": "국내학술지",
-    "tags": [
-      "환경과학"
-    ]
+    "url": "https://koreascience.kr/journal/KHGGB3.page"
   },
   {
     "id": 10,
     "title": "Journal of Science Education for the Gifted",
     "publisher": "한국과학영재교육학회",
     "category": "국내학술지",
-    "tags": [
-      "과학영재교육"
-    ]
+    "url": "https://www.earticle.net/Journal/Detail/793"
   },
   {
     "id": 11,
-    "title": "Journal of Korean Society for Atmospheric Environment (한국대기환경학회지)",
-    "publisher": "한국대기환경학회",
+    "title": "Journal of Korean Society for Atmospheric Environment",
+    "publisher": "한국대기환경학회지",
     "category": "국내학술지",
-    "tags": [
-      "대기환경"
-    ]
+    "url": "https://koreascience.kr/journal/DGHGBJ.page"
   }
 ];
     const CATEGORIES = ["국제학술지", "국내학술지"];
@@ -322,7 +294,7 @@ const DATA = [
     function createCard(d, index, isGrid) {
       const badge = CATEGORY_STYLES[d.category] || 'bg-sky-50 text-sky-700';
       return `
-        <article class="animate-card grant-card bg-white rounded-2xl overflow-hidden flex flex-col justify-between" style="animation-delay: ${index * 45}ms">
+        <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="group animate-card grant-card bg-white rounded-2xl overflow-hidden flex flex-col justify-between" style="animation-delay: ${index * 45}ms">
           ${isGrid ? ACCENT : ''}
           <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
             <div>
@@ -333,15 +305,18 @@ const DATA = [
                 </span>
                 <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold ${badge}">${d.category}</span>
               </div>
-              <h2 class="text-base sm:text-lg font-bold text-[#0f2942] leading-snug">${d.title}</h2>
+              <h2 class="text-base sm:text-lg font-bold text-[#0f2942] leading-snug group-hover:text-[#0284c7] transition-colors">${d.title}</h2>
               <div class="mt-3 flex items-center gap-2 text-sm text-slate-500">
                 <svg class="w-4 h-4 text-sky-500/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
                 <span class="font-medium text-slate-600">${d.publisher}</span>
               </div>
             </div>
-            ${tagsHTML(d.tags)}
+            <div class="mt-5 pt-4 border-t border-sky-100/70 flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-[#0369a1] truncate">${d.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+              <svg class="w-4 h-4 text-sky-500 shrink-0 group-hover:text-[#65a30d] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+            </div>
           </div>
-        </article>`;
+        </a>`;
     }
 
     const state = { filter: '전체', sort: SORTS[0], view: 'timeline' };
