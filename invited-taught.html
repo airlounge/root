@@ -15,10 +15,7 @@
   <meta property="og:url" content="https://skyfolder.github.io/invited-taught.html" />
   <meta name="twitter:card" content="summary" />
 
-  <!-- Pretendard & Inter Webfonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Pretendard Webfont -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
 
   <!-- Tailwind CSS CDN -->
@@ -28,14 +25,14 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
           },
           colors: {
             navy: '#0f2942',
           },
           boxShadow: {
             'sky-soft': '0 8px 24px rgba(14, 116, 144, 0.06)',
-            'sky-hover': '0 14px 32px rgba(2, 132, 199, 0.11)',
+            'sky-hover': '0 14px 32px rgba(14, 165, 233, 0.12)',
           }
         }
       }
@@ -43,21 +40,15 @@
   </script>
 
   <style>
-    /* Bright, airy sky-blue to pastel-lime ambient background */
+    /* Bright, airy sky-to-lime ambient background */
     body {
       background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%);
       color: #475569;
     }
 
-    /* Subtle atmospheric dot pattern overlay */
-    .bg-dot-pattern {
-      background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
     /* Hero pastel sky-blue to light-green gradient */
     .hero-pastel {
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 55%, #ecfccb 100%);
+      background: linear-gradient(135deg, #e0f2fe 0%, #eef9f2 52%, #ecfccb 100%);
     }
 
     /* Smooth card entrance animation */
@@ -72,16 +63,16 @@
       }
     }
     .animate-card {
-      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* Link card styling & hover elevation */
-    .link-card {
-      border: 1px solid #e0f2fe;
-      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.055);
+    /* Custom subtle border glow on card hover */
+    .grant-card {
+      border: 1px solid #e2f1f8;
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.06);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
-    .link-card:hover {
+    .grant-card:hover {
       transform: translateY(-3px);
       border-color: #7dd3fc;
       box-shadow: 0 14px 30px rgba(2, 132, 199, 0.10), 0 4px 12px rgba(132, 204, 22, 0.08);
@@ -91,17 +82,18 @@
 
 <body class="relative min-h-screen flex flex-col antialiased selection:bg-sky-200/70 selection:text-sky-900 overflow-x-hidden">
 
-  <!-- Soft Translucent Organic Pastel Blurs & Atmospheric Dots -->
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-dot-pattern" aria-hidden="true">
+  <!-- Soft Translucent Organic Pastel Blurs in Background -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#bae6fd]/45 blur-3xl"></div>
     <div class="absolute top-1/4 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#d9f99d]/40 blur-3xl"></div>
     <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#bae6fd]/30 blur-3xl"></div>
   </div>
 
-  <!-- Sticky Frosted Glass Top Navigation Bar -->
-  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Researcher Brand / Title -->
+  <!-- Main Wrapper -->
+  <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14">
+
+    <!-- Top Navigation Bar -->
+    <nav class="flex items-center justify-between mb-6">
       <a href="index.html" class="flex items-center gap-2 min-w-0">
         <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#38bdf8] to-[#a3e635] text-white flex items-center justify-center shadow-sm shrink-0"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a4.5 4.5 0 01-.42-8.98 6 6 0 0111.64-1.46A4.75 4.75 0 0117.75 19H6.5z" /></svg></span>
         <span class="leading-tight min-w-0">
@@ -109,315 +101,451 @@
           <span class="block text-[11px] font-medium text-slate-500 leading-tight truncate">Meteorology · Climate × AI Interactive</span>
         </span>
       </a>
-
-      <!-- Navigation Links -->
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">
-          <span aria-hidden="true" class="text-sky-600">←</span>
-          <span>홈</span>
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content Container -->
-  <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-9 pb-14">
+      <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all shrink-0"><span aria-hidden="true" class="text-sky-600">←</span><span>홈</span></a>
+    </nav>
 
     <!-- Airy Pastel Hero Section -->
     <header class="relative overflow-hidden hero-pastel rounded-3xl border border-white/90 shadow-sky-soft px-6 py-4 sm:px-10 sm:py-6 mb-8">
-      <svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1000 300">
-        <path d="M-50,235 C180,155 380,290 640,180 C840,95 960,190 1080,140" fill="none" stroke="#ffffff" stroke-width="2" />
-        <path d="M-50,185 C200,105 410,240 670,130 C860,50 980,140 1080,90" fill="none" stroke="#ffffff" stroke-width="1.5" />
-        <path d="M-50,130 C230,65 440,185 700,85 C880,20 990,95 1080,55" fill="none" stroke="#ffffff" stroke-width="1" />
+      <!-- Subtle decorative atmospheric wave lines -->
+      <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1000 300">
+        <path d="M-50,230 C180,150 380,290 640,180 C840,95 960,190 1080,140" fill="none" stroke="#ffffff" stroke-width="2" />
+        <path d="M-50,180 C200,100 410,240 670,130 C860,50 980,140 1080,90" fill="none" stroke="#ffffff" stroke-width="1.5" />
       </svg>
+
       <div class="relative z-10 max-w-2xl">
-        <a href="about.html#teaching" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-sky-200/70 text-[#0284c7] text-xs font-bold tracking-wider mb-2.5 hover:bg-white transition-colors">
-          <span aria-hidden="true">←</span> Curriculum Vitae · Courses Taught
+        <a href="about.html#service" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 backdrop-blur-sm border border-sky-200/70 text-sky-700 text-xs font-semibold tracking-wide mb-2.5 hover:bg-white transition-colors">
+          <span aria-hidden="true">←</span> Curriculum Vitae · Service
         </a>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0f2942]">Invited Talk · Taught</h1>
-        <p class="mt-2 text-base sm:text-lg text-[#334e68] leading-relaxed">초청 세미나 · 외부 강의 · 특강 · 심사 · 자문 · 평가 위원</p>
+
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f2942]">
+          Invited Talk · Taught
+        </h1>
+        <p class="mt-2 text-base sm:text-lg text-slate-600 leading-relaxed">
+          초청 세미나 · 외부 강의 · 특강 · 심사 · 자문 · 평가 위원
+        </p>
       </div>
     </header>
 
-    <nav aria-label="Courses Taught" class="flex flex-wrap gap-2 mb-8">
-      <a href="undergrad.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-semibold shadow-sm transition-all bg-white/90 border-sky-100 text-[#0f2942] hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7]">Undergraduate</a>
-      <a href="invited-taught.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-semibold shadow-sm transition-all bg-gradient-to-r from-sky-100 to-lime-100 border-sky-300 text-[#0284c7]">Invited Talk · Taught</a>
+    <nav aria-label="Service" class="flex flex-wrap gap-2 mb-6">
+      <a href="reviewer.html" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all bg-white/90 text-slate-600 border-sky-100 hover:bg-sky-50 hover:border-sky-200 hover:text-sky-800">Journal Reviewer</a>
+      <a href="invited-taught.html" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all bg-[#0284c7] text-white border-[#0284c7] shadow-sm">Invited Talk · Taught</a>
     </nav>
 
-    <section class="mb-10">
-      <div class="flex items-end justify-between gap-3 mb-4">
-        <div>
-          <p class="text-xs font-bold tracking-wider text-[#0284c7] uppercase">Invited Talk · Taught</p>
-          <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-[#0f2942] tracking-tight">외부 강의</h2>
+    <!-- KPI Summary Cards -->
+    <section aria-label="요약" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-10">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e2f1f8] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">총 활동</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight">19<span class="text-base font-semibold text-slate-400 ml-0.5">건</span></p>
         </div>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-[#0284c7] border border-sky-100 tabular-nums shrink-0">11</span>
+        <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        </div>
       </div>
-        <a href="https://ksa.hs.kr" target="_blank" rel="noopener noreferrer" class="animate-card link-card group bg-white rounded-2xl overflow-hidden flex flex-col mb-6">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm font-bold text-[#0284c7] tabular-nums">2018 – 2026 · 매년</span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ccfbf1] text-[#0f766e] border border-teal-200">영재학교</span>
-              </div>
-              <h3 class="mt-1.5 text-lg font-bold text-[#0f2942] leading-snug group-hover:text-[#0284c7] transition-colors">KAIST 부설 한국과학영재학교 (KSA)</h3>
-              <p class="mt-1 text-xs sm:text-sm text-slate-500">영어 강의 (in English)</p>
-              <div class="mt-3 flex flex-wrap gap-1.5"><span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs sm:text-[13px] font-medium bg-[#ccfbf1] text-[#0f766e] border border-teal-200">일반지구과학</span><span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs sm:text-[13px] font-medium bg-[#ccfbf1] text-[#0f766e] border border-teal-200">지구환경과학</span><span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs sm:text-[13px] font-medium bg-[#ccfbf1] text-[#0f766e] border border-teal-200">날씨와 기후</span><span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs sm:text-[13px] font-medium bg-[#ccfbf1] text-[#0f766e] border border-teal-200">지구과학 세미나</span></div>
-            </div>
-            <span class="text-xs font-semibold text-[#0284c7] group-hover:text-[#4d7c0f] transition-colors shrink-0">ksa.hs.kr ↗</span>
-          </div>
-        </a>
-        <ol class="space-y-3">
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 0ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2026</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">대기유체역학</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80">대학 강의</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">부산대학교 지구과학교육과</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 25ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2025</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">'돈이 되는 지구과학'</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ecfccb] text-[#3f6212] border border-lime-200/90">특강</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">브니엘고등학교 진로교육</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 50ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2024</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Atmospheric Radiation</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80">학부 강의</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">부산대학교 대기환경과학과 강의</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 75ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2024</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">대기유체역학</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80">학부 강의</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">부산대학교 지구과학교육과</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 100ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2024</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">'브라질에 비가 내리면 스타벅스 주식을 사라'</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ecfccb] text-[#3f6212] border border-lime-200/90">특강</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">브니엘고등학교 진로교육</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 100ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2024</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">'미세먼지조차 기후변화를 일으킨다'</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ecfccb] text-[#3f6212] border border-lime-200/90">특강</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">브니엘고등학교 진로교육</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 125ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2023.12</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">‘탄소 플럭스 측정과 중규모 탄소 모델링 소개’</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#f0fdf4] text-[#4d7c0f] border border-lime-300/80">초청 세미나</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">한국해양과학기술원(KIOST) 항만 대기오염 배출량 조사와 대기-화학 시뮬레이션 학술 세미나</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 150ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2023.09</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">온실가스 관측 기술 및 수치모델 교육</h3>
-                <!--  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#f0fdf4] text-[#4d7c0f] border border-lime-300/80">전문가 교육</span> -->
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#f0fdf4] text-[#4d7c0f] border border-lime-300/80">초청 세미나</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">국립환경과학원 · 온실가스 관측자료의 정확도 향상과 활용성 확대를 위한 전문가 교육</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 175ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2020</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">대기화학</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80">대학 강의</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">동의대학교</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 200ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2019</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">진로 특강</h3>
-                  <!-- <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">진로 교육</span> --> 
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ecfccb] text-[#3f6212] border border-lime-200/90">특강</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">김해 진영중학교 진로교육</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 225ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2018</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">진로교육</h3>
-<!--                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">진로교육</span>  --> 
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ecfccb] text-[#3f6212] border border-lime-200/90">특강</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">화명중학교 진로교육</p>
-              </div>
-            </div>
-          </li>
-        </ol>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e2f1f8] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">외부 강의</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-lime-700 tracking-tight">5<span class="text-base font-semibold text-lime-600 ml-0.5">건</span></p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-lime-100/90 text-lime-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e2f1f8] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">초청 강연 · 진로교육</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight">7<span class="text-base font-semibold text-slate-400 ml-0.5">건</span></p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e2f1f8] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">심사 · 자문 · 평가</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-lime-700 tracking-tight">7<span class="text-base font-semibold text-lime-600 ml-0.5">건</span></p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-lime-100/90 text-lime-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+        </div>
+      </div>
     </section>
 
-    <section id="committees" class="mb-10 scroll-mt-24">
-      <div class="flex items-end justify-between gap-3 mb-4">
-        <div>
-          <p class="text-xs font-bold tracking-wider text-[#0284c7] uppercase">Review &amp; Advisory</p>
-          <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-[#0f2942] tracking-tight">심사 · 자문 · 평가 위원</h2>
+    <section aria-label="필터 및 보기 설정" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white/85 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 border border-[#e2f1f8] shadow-sm mb-8">
+      <div id="filterPills" class="flex flex-wrap items-center gap-2" role="group" aria-label="유형 필터"></div>
+      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5">
+        <div class="relative">
+          <label for="sortSelect" class="sr-only">정렬 기준</label>
+          <select id="sortSelect" class="appearance-none pl-3.5 pr-9 py-2 rounded-xl text-sm font-semibold bg-sky-50/70 text-[#0f2942] border border-sky-200/80 hover:border-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-400/40 transition-colors cursor-pointer">
+            <option value="newest">최신순</option>
+            <option value="oldest">오래된순</option>
+          </select>
+          <svg class="w-4 h-4 text-sky-600 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
         </div>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-[#0284c7] border border-sky-100 tabular-nums shrink-0">7</span>
+        <!-- View Switcher -->
+        <div class="inline-flex p-1 rounded-xl bg-sky-50/90 border border-sky-100" role="group" aria-label="보기 방식 선택">
+          <button id="viewTimelineBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all" aria-pressed="true">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+            <span>타임라인 뷰</span>
+          </button>
+          <button id="viewGridBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all" aria-pressed="false">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>카드 그리드 뷰</span>
+          </button>
+        </div>
       </div>
-        <ol class="space-y-3">
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 0ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2024.07</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">대기환경관리 시행계획 설명회</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">설명회</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">부산광역시</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 25ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2023.10</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">탄소중립 녹색성장 계획 평가</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80">평가</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">부산광역시 연제구</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 50ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2022.12</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">스마트 IoT 기반 환경교육 콘텐츠 개발 평가</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80">평가</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">밀양시</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 75ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2021.03</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">미세먼지와 지표 오존 관련 평가</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80">평가</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">국립환경과학원</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 100ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2020</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">식생-기상 모델링 프레임워크 설정 자문</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ecfccb] text-[#3f6212] border border-lime-200/90">자문</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">연세대학교 지구환경과학과</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 125ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2019.06</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">기상 모델 프레임워크 설정 자문</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ecfccb] text-[#3f6212] border border-lime-200/90">자문</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">한국교원대학교</p>
-              </div>
-            </div>
-          </li>
-          <li class="animate-card link-card bg-white rounded-2xl overflow-hidden" style="animation-delay: 150ms">
-            <div class="p-4 sm:p-5 flex items-start gap-4">
-              <span class="w-16 shrink-0 text-center text-sm font-extrabold text-[#0284c7] tabular-nums pt-0.5">2018</span>
-              <div class="min-w-0 flex-1 border-l border-sky-100 pl-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">식생-기상 모델링 방법론 자문</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#ecfccb] text-[#3f6212] border border-lime-200/90">자문</span>
-                </div>
-                <p class="mt-1 text-xs sm:text-sm text-slate-500">서울대학교 국가농림기상센터</p>
-              </div>
-            </div>
-          </li>
-        </ol>
     </section>
+
+    <main id="itemsContainer" aria-live="polite"></main>
   </div>
 
   <!-- Minimalist Light Footer -->
-  <footer class="mt-auto border-t border-sky-100/90 bg-white/60 backdrop-blur-sm py-7">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+  <footer class="mt-auto border-t border-sky-100/90 bg-white/50 backdrop-blur-sm py-7">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <p>© Skyfolder · 기상 기후 AI 인터랙티브 · Meteorology · Climate × AI Interactive</p>
-      <div class="flex items-center gap-4">
-        <a href="publications.html" class="font-medium text-[#4d7c0f] hover:text-[#0284c7] transition-colors">
-          연구실적 (Publications)
-        </a>
-        <span class="text-slate-300">|</span>
-        <a href="index.html" class="font-medium text-[#0284c7] hover:text-[#4d7c0f] transition-colors">
-          ← 홈
-        </a>
-      </div>
+      <a href="index.html" class="font-medium text-sky-700 hover:text-lime-700 transition-colors">
+        ← 홈
+      </a>
     </div>
   </footer>
 
+  <script>
+const DATA = [
+  {
+    "period": "2018–2026",
+    "label": "영재학교",
+    "title": "KAIST 부설 한국과학영재학교 (KSA)",
+    "org": "한국과학영재학교 · 영어 강의 (in English)",
+    "tags": [
+      "일반지구과학",
+      "지구환경과학",
+      "날씨와 기후",
+      "지구과학 세미나"
+    ],
+    "url": "https://ksa.hs.kr",
+    "id": 1,
+    "category": "외부 강의",
+    "sortKey": 202600,
+    "isLatest": true
+  },
+  {
+    "period": "2026",
+    "label": "대학 강의",
+    "title": "대기유체역학",
+    "org": "부산대학교 지구과학교육과",
+    "tags": [],
+    "id": 2,
+    "category": "외부 강의",
+    "sortKey": 202600,
+    "isLatest": true
+  },
+  {
+    "period": "2025",
+    "label": "특강",
+    "title": "'돈이 되는 지구과학'",
+    "org": "브니엘고등학교 진로교육",
+    "tags": [],
+    "id": 3,
+    "category": "초청 강연·세미나",
+    "sortKey": 202500,
+    "isLatest": false
+  },
+  {
+    "period": "2024",
+    "label": "학부 강의",
+    "title": "Atmospheric Radiation",
+    "org": "부산대학교 대기환경과학과 강의",
+    "tags": [],
+    "id": 4,
+    "category": "외부 강의",
+    "sortKey": 202400,
+    "isLatest": false
+  },
+  {
+    "period": "2024",
+    "label": "학부 강의",
+    "title": "대기유체역학",
+    "org": "부산대학교 지구과학교육과",
+    "tags": [],
+    "id": 5,
+    "category": "외부 강의",
+    "sortKey": 202400,
+    "isLatest": false
+  },
+  {
+    "period": "2024",
+    "label": "특강",
+    "title": "'브라질에 비가 내리면 스타벅스 주식을 사라'",
+    "org": "브니엘고등학교 진로교육",
+    "tags": [],
+    "id": 6,
+    "category": "초청 강연·세미나",
+    "sortKey": 202400,
+    "isLatest": false
+  },
+  {
+    "period": "2024",
+    "label": "특강",
+    "title": "'미세먼지조차 기후변화를 일으킨다'",
+    "org": "브니엘고등학교 진로교육",
+    "tags": [],
+    "id": 7,
+    "category": "초청 강연·세미나",
+    "sortKey": 202400,
+    "isLatest": false
+  },
+  {
+    "period": "2023.12",
+    "label": "초청 세미나",
+    "title": "‘탄소 플럭스 측정과 중규모 탄소 모델링 소개’",
+    "org": "한국해양과학기술원(KIOST) 항만 대기오염 배출량 조사와 대기-화학 시뮬레이션 학술 세미나",
+    "tags": [],
+    "id": 8,
+    "category": "초청 강연·세미나",
+    "sortKey": 202312,
+    "isLatest": false
+  },
+  {
+    "period": "2023.09",
+    "label": "전문가 교육",
+    "title": "온실가스 관측 기술 및 수치모델 교육",
+    "org": "국립환경과학원 · 온실가스 관측자료의 정확도 향상과 활용성 확대를 위한 전문가 교육",
+    "tags": [],
+    "id": 9,
+    "category": "초청 강연·세미나",
+    "sortKey": 202309,
+    "isLatest": false
+  },
+  {
+    "period": "2020",
+    "label": "대학 강의",
+    "title": "대기화학",
+    "org": "동의대학교",
+    "tags": [],
+    "id": 10,
+    "category": "외부 강의",
+    "sortKey": 202000,
+    "isLatest": false
+  },
+  {
+    "period": "2019",
+    "label": "진로 교육",
+    "title": "진로 특강",
+    "org": "김해 진영중학교 진로교육",
+    "tags": [],
+    "id": 11,
+    "category": "진로교육",
+    "sortKey": 201900,
+    "isLatest": false
+  },
+  {
+    "period": "2018",
+    "label": "진로교육",
+    "title": "진로교육",
+    "org": "화명중학교 진로교육",
+    "tags": [],
+    "id": 12,
+    "category": "진로교육",
+    "sortKey": 201800,
+    "isLatest": false
+  },
+  {
+    "period": "2024.07",
+    "label": "설명회",
+    "title": "대기환경관리 시행계획 설명회",
+    "org": "부산광역시",
+    "tags": [],
+    "id": 13,
+    "category": "심사·자문·평가",
+    "sortKey": 202407,
+    "isLatest": false
+  },
+  {
+    "period": "2023.10",
+    "label": "평가",
+    "title": "탄소중립 녹색성장 계획 평가",
+    "org": "부산광역시 연제구",
+    "tags": [],
+    "id": 14,
+    "category": "심사·자문·평가",
+    "sortKey": 202310,
+    "isLatest": false
+  },
+  {
+    "period": "2022.12",
+    "label": "평가",
+    "title": "스마트 IoT 기반 환경교육 콘텐츠 개발 평가",
+    "org": "밀양시",
+    "tags": [],
+    "id": 15,
+    "category": "심사·자문·평가",
+    "sortKey": 202212,
+    "isLatest": false
+  },
+  {
+    "period": "2021.03",
+    "label": "평가",
+    "title": "미세먼지와 지표 오존 관련 평가",
+    "org": "국립환경과학원",
+    "tags": [],
+    "id": 16,
+    "category": "심사·자문·평가",
+    "sortKey": 202103,
+    "isLatest": false
+  },
+  {
+    "period": "2020",
+    "label": "자문",
+    "title": "식생-기상 모델링 프레임워크 설정 자문",
+    "org": "연세대학교 지구환경과학과",
+    "tags": [],
+    "id": 17,
+    "category": "심사·자문·평가",
+    "sortKey": 202000,
+    "isLatest": false
+  },
+  {
+    "period": "2019.06",
+    "label": "자문",
+    "title": "기상 모델 프레임워크 설정 자문",
+    "org": "한국교원대학교",
+    "tags": [],
+    "id": 18,
+    "category": "심사·자문·평가",
+    "sortKey": 201906,
+    "isLatest": false
+  },
+  {
+    "period": "2018",
+    "label": "자문",
+    "title": "식생-기상 모델링 방법론 자문",
+    "org": "서울대학교 국가농림기상센터",
+    "tags": [],
+    "id": 19,
+    "category": "심사·자문·평가",
+    "sortKey": 201800,
+    "isLatest": false
+  }
+];
+    const CATEGORIES = ["외부 강의", "초청 강연·세미나", "진로교육", "심사·자문·평가"];
+    const SORTS = ['newest', 'oldest'];
+    const SORT_FN = {
+      newest: (a, b) => b.sortKey - a.sortKey || a.id - b.id,
+      oldest: (a, b) => a.sortKey - b.sortKey || a.id - b.id
+    };
+    const CATEGORY_STYLES = {
+      '외부 강의': 'bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80',
+      '초청 강연·세미나': 'bg-[#ecfccb] text-[#4d7c0f] border border-lime-200/90',
+      '진로교육': 'bg-amber-50 text-amber-700 border border-amber-200',
+      '심사·자문·평가': 'bg-[#ccfbf1] text-[#0f766e] border border-teal-200/80'
+    };
+
+    function createCard(d, index, isGrid) {
+      const badge = CATEGORY_STYLES[d.category] || 'bg-sky-50 text-sky-700';
+      const link = d.url ? `<a href="${d.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#0284c7] hover:text-[#4d7c0f] transition-colors shrink-0">${d.url.replace(/^https?:\/\//, '')} ↗</a>` : '';
+      return `
+        <article class="animate-card grant-card bg-white rounded-2xl overflow-hidden flex flex-col justify-between" style="animation-delay: ${index * 45}ms">
+          ${isGrid ? ACCENT : ''}
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-[#0284c7] border border-sky-100 tabular-nums">
+                    <svg class="w-3.5 h-3.5 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                    ${d.period}
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold ${badge}">${d.label}</span>
+                </div>
+                ${link}
+              </div>
+              <h2 class="text-base sm:text-lg font-bold text-[#0f2942] leading-snug">${d.title}</h2>
+              <div class="mt-3 flex items-start gap-2 text-sm text-slate-500">
+                <svg class="w-4 h-4 mt-0.5 text-sky-500/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                <span class="font-medium text-slate-600">${d.org}</span>
+              </div>
+            </div>
+            ${tagsHTML(d.tags)}
+          </div>
+        </article>`;
+    }
+
+    const state = { filter: '전체', sort: SORTS[0], view: 'timeline' };
+    const filterPillsEl = document.getElementById('filterPills');
+    const sortSelectEl = document.getElementById('sortSelect');
+    const viewTimelineBtn = document.getElementById('viewTimelineBtn');
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const containerEl = document.getElementById('itemsContainer');
+    if (!viewTimelineBtn) state.view = 'grid';
+
+    function renderFilters() {
+      filterPillsEl.innerHTML = ['전체', ...CATEGORIES].map((cat) => {
+        const count = cat === '전체' ? DATA.length : DATA.filter((d) => d.category === cat).length;
+        const isActive = state.filter === cat;
+        const btnClass = isActive
+          ? 'bg-[#0284c7] text-white border-[#0284c7] shadow-sm'
+          : 'bg-white text-slate-600 border-sky-100 hover:bg-sky-50 hover:border-sky-200 hover:text-sky-800';
+        return `
+          <button type="button" data-filter="${cat}" aria-pressed="${isActive}"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all cursor-pointer ${btnClass}">
+            <span>${cat}</span>
+            <span class="${isActive ? 'text-sky-100' : 'text-slate-400'} text-xs font-bold">(${count})</span>
+          </button>`;
+      }).join('');
+      filterPillsEl.querySelectorAll('button[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => { state.filter = btn.getAttribute('data-filter'); renderFilters(); renderItems(); });
+      });
+    }
+
+    function updateViewButtons() {
+      if (!viewTimelineBtn) return;
+      const on = ['bg-white', 'text-[#0284c7]', 'shadow-sm'];
+      const off = ['text-slate-500', 'hover:text-[#0f2942]'];
+      const [a, b] = state.view === 'timeline' ? [viewTimelineBtn, viewGridBtn] : [viewGridBtn, viewTimelineBtn];
+      a.classList.add(...on); a.classList.remove(...off); a.setAttribute('aria-pressed', 'true');
+      b.classList.remove(...on); b.classList.add(...off); b.setAttribute('aria-pressed', 'false');
+    }
+
+    function renderItems() {
+      const items = (state.filter === '전체' ? [...DATA] : DATA.filter((d) => d.category === state.filter)).sort(SORT_FN[state.sort]);
+      if (items.length === 0) {
+        containerEl.innerHTML = `<div class="text-center py-16 px-4 rounded-2xl bg-white border border-[#e2f1f8] shadow-sky-soft"><p class="text-slate-500 text-sm">선택한 조건에 해당하는 항목이 없습니다.</p></div>`;
+        return;
+      }
+      if (state.view === 'timeline') {
+        containerEl.innerHTML = `
+          <div class="relative pl-7 sm:pl-11 space-y-6 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-4 before:bottom-4 before:w-[3px] before:rounded-full before:bg-gradient-to-b before:from-[#38bdf8] before:via-[#7dd3fc] before:to-[#a3e635]">
+            ${items.map((d, i) => `
+              <div class="relative">
+                <span class="absolute -left-7 sm:-left-11 top-6 flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full ${d.isLatest ? 'bg-lime-200/70' : 'bg-sky-100/90'} shadow-sm">
+                  <span class="w-3 h-3 rounded-full ${d.isLatest ? 'bg-gradient-to-tr from-[#0284c7] to-[#84cc16] ring-4 ring-lime-200/70' : 'bg-[#38bdf8] ring-4 ring-sky-100'}"></span>
+                </span>
+                ${createCard(d, i, false)}
+              </div>`).join('')}
+          </div>`;
+      } else {
+        containerEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-5">${items.map((d, i) => createCard(d, i, true)).join('')}</div>`;
+      }
+    }
+
+    function tagsHTML(tags) {
+      if (!tags || !tags.length) return '';
+      return `<div class="mt-5 pt-4 border-t border-sky-100/70 flex flex-wrap gap-1.5">${tags.map((t) => `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-50/80 text-sky-700/90 border border-sky-100">#${t}</span>`).join('')}</div>`;
+    }
+    const ACCENT = '<div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>';
+
+    sortSelectEl.addEventListener('change', (e) => { state.sort = e.target.value; renderItems(); });
+    if (viewTimelineBtn) {
+      viewTimelineBtn.addEventListener('click', () => { if (state.view !== 'timeline') { state.view = 'timeline'; updateViewButtons(); renderItems(); } });
+      viewGridBtn.addEventListener('click', () => { if (state.view !== 'grid') { state.view = 'grid'; updateViewButtons(); renderItems(); } });
+    }
+    renderFilters();
+    updateViewButtons();
+    renderItems();
+
+  </script>
 </body>
 </html>

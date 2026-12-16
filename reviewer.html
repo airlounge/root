@@ -15,10 +15,7 @@
   <meta property="og:url" content="https://skyfolder.github.io/reviewer.html" />
   <meta name="twitter:card" content="summary" />
 
-  <!-- Pretendard & Inter Webfonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Pretendard Webfont -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
 
   <!-- Tailwind CSS CDN -->
@@ -28,14 +25,14 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
           },
           colors: {
             navy: '#0f2942',
           },
           boxShadow: {
             'sky-soft': '0 8px 24px rgba(14, 116, 144, 0.06)',
-            'sky-hover': '0 14px 32px rgba(2, 132, 199, 0.11)',
+            'sky-hover': '0 14px 32px rgba(14, 165, 233, 0.12)',
           }
         }
       }
@@ -43,21 +40,15 @@
   </script>
 
   <style>
-    /* Bright, airy sky-blue to pastel-lime ambient background */
+    /* Bright, airy sky-to-lime ambient background */
     body {
       background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%);
       color: #475569;
     }
 
-    /* Subtle atmospheric dot pattern overlay */
-    .bg-dot-pattern {
-      background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
     /* Hero pastel sky-blue to light-green gradient */
     .hero-pastel {
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 55%, #ecfccb 100%);
+      background: linear-gradient(135deg, #e0f2fe 0%, #eef9f2 52%, #ecfccb 100%);
     }
 
     /* Smooth card entrance animation */
@@ -72,16 +63,16 @@
       }
     }
     .animate-card {
-      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* Link card styling & hover elevation */
-    .link-card {
-      border: 1px solid #e0f2fe;
-      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.055);
+    /* Custom subtle border glow on card hover */
+    .grant-card {
+      border: 1px solid #e2f1f8;
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.06);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
-    .link-card:hover {
+    .grant-card:hover {
       transform: translateY(-3px);
       border-color: #7dd3fc;
       box-shadow: 0 14px 30px rgba(2, 132, 199, 0.10), 0 4px 12px rgba(132, 204, 22, 0.08);
@@ -91,17 +82,18 @@
 
 <body class="relative min-h-screen flex flex-col antialiased selection:bg-sky-200/70 selection:text-sky-900 overflow-x-hidden">
 
-  <!-- Soft Translucent Organic Pastel Blurs & Atmospheric Dots -->
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-dot-pattern" aria-hidden="true">
+  <!-- Soft Translucent Organic Pastel Blurs in Background -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#bae6fd]/45 blur-3xl"></div>
     <div class="absolute top-1/4 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#d9f99d]/40 blur-3xl"></div>
     <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#bae6fd]/30 blur-3xl"></div>
   </div>
 
-  <!-- Sticky Frosted Glass Top Navigation Bar -->
-  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100/90 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Researcher Brand / Title -->
+  <!-- Main Wrapper -->
+  <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14">
+
+    <!-- Top Navigation Bar -->
+    <nav class="flex items-center justify-between mb-6">
       <a href="index.html" class="flex items-center gap-2 min-w-0">
         <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#38bdf8] to-[#a3e635] text-white flex items-center justify-center shadow-sm shrink-0"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a4.5 4.5 0 01-.42-8.98 6 6 0 0111.64-1.46A4.75 4.75 0 0117.75 19H6.5z" /></svg></span>
         <span class="leading-tight min-w-0">
@@ -109,139 +101,313 @@
           <span class="block text-[11px] font-medium text-slate-500 leading-tight truncate">Meteorology · Climate × AI Interactive</span>
         </span>
       </a>
-
-      <!-- Navigation Links -->
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all">
-          <span aria-hidden="true" class="text-sky-600">←</span>
-          <span>홈</span>
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content Container -->
-  <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-9 pb-14">
+      <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all shrink-0"><span aria-hidden="true" class="text-sky-600">←</span><span>홈</span></a>
+    </nav>
 
     <!-- Airy Pastel Hero Section -->
     <header class="relative overflow-hidden hero-pastel rounded-3xl border border-white/90 shadow-sky-soft px-6 py-4 sm:px-10 sm:py-6 mb-8">
-      <svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1000 300">
-        <path d="M-50,235 C180,155 380,290 640,180 C840,95 960,190 1080,140" fill="none" stroke="#ffffff" stroke-width="2" />
-        <path d="M-50,185 C200,105 410,240 670,130 C860,50 980,140 1080,90" fill="none" stroke="#ffffff" stroke-width="1.5" />
-        <path d="M-50,130 C230,65 440,185 700,85 C880,20 990,95 1080,55" fill="none" stroke="#ffffff" stroke-width="1" />
+      <!-- Subtle decorative atmospheric wave lines -->
+      <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1000 300">
+        <path d="M-50,230 C180,150 380,290 640,180 C840,95 960,190 1080,140" fill="none" stroke="#ffffff" stroke-width="2" />
+        <path d="M-50,180 C200,100 410,240 670,130 C860,50 980,140 1080,90" fill="none" stroke="#ffffff" stroke-width="1.5" />
       </svg>
+
       <div class="relative z-10 max-w-2xl">
-        <a href="about.html#service" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-sky-200/70 text-[#0284c7] text-xs font-bold tracking-wider mb-2.5 hover:bg-white transition-colors">
+        <a href="about.html#service" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 backdrop-blur-sm border border-sky-200/70 text-sky-700 text-xs font-semibold tracking-wide mb-2.5 hover:bg-white transition-colors">
           <span aria-hidden="true">←</span> Curriculum Vitae · Service
         </a>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0f2942]">Journal Reviewer</h1>
-        <p class="mt-2 text-base sm:text-lg text-[#334e68] leading-relaxed">학술지 논문 심사 (Journal Reviewer for)</p>
+
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f2942]">
+          Journal Reviewer
+        </h1>
+        <p class="mt-2 text-base sm:text-lg text-slate-600 leading-relaxed">
+          국내·외 학술지 논문 심사 (Journal Reviewer for)
+        </p>
       </div>
     </header>
 
-    <nav aria-label="Courses Taught" class="flex flex-wrap gap-2 mb-8">
-      <a href="reviewer.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-semibold shadow-sm transition-all bg-gradient-to-r from-sky-100 to-lime-100 border-sky-300 text-[#0284c7]">Journal Reviewer</a>
-      <a href="invited-taught.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-semibold shadow-sm transition-all bg-white/90 border-sky-100 text-[#0f2942] hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7]">Invited Talk · Taught</a>
+    <nav aria-label="Service" class="flex flex-wrap gap-2 mb-6">
+      <a href="reviewer.html" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all bg-[#0284c7] text-white border-[#0284c7] shadow-sm">Journal Reviewer</a>
+      <a href="invited-taught.html" class="inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all bg-white/90 text-slate-600 border-sky-100 hover:bg-sky-50 hover:border-sky-200 hover:text-sky-800">Invited Talk · Taught</a>
     </nav>
 
-    <section class="mb-10">
-      <div class="flex items-end justify-between gap-3 mb-4">
-        <div>
-          <p class="text-xs font-bold tracking-wider text-[#0284c7] uppercase">Journal Reviewer for</p>
-          <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-[#0f2942] tracking-tight">심사 학술지</h2>
+    <!-- KPI Summary Cards -->
+    <section aria-label="요약" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-10">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e2f1f8] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">심사 학술지</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight">10<span class="text-base font-semibold text-slate-400 ml-0.5">개</span></p>
         </div>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-[#0284c7] border border-sky-100 tabular-nums shrink-0">10</span>
+        <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 0ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Atmospheric Environment</h3>
-          </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e2f1f8] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">국제학술지</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-lime-700 tracking-tight">8<span class="text-base font-semibold text-lime-600 ml-0.5">개</span></p>
         </div>
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 25ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Journal of Geophysical Research: Atmospheres (AGU)</h3>
-          </div>
+        <div class="w-10 h-10 rounded-xl bg-lime-100/90 text-lime-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
         </div>
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 50ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Elementa: Science of the Anthropocene</h3>
-          </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e2f1f8] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">국내학술지</p>
+          <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight">2<span class="text-base font-semibold text-slate-400 ml-0.5">개</span></p>
         </div>
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 75ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Atmospheric Research</h3>
-          </div>
+        <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
         </div>
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 100ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Atmospheric Chemistry and Physics</h3>
-          </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e2f1f8] shadow-sky-soft flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-slate-500">주요 출판사</p>
+          <p class="mt-1.5 text-lg sm:text-xl font-bold text-[#0f2942] tracking-tight leading-9 truncate">Elsevier · AGU</p>
         </div>
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 125ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Chemosphere</h3>
-          </div>
-        </div>
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 150ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Carbon Balance and Management</h3>
-          </div>
-        </div>
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 175ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Atmosphere</h3>
-          </div>
-        </div>
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 200ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Journal of Korea Environmental Sciences Society</h3>
-          </div>
-        </div>
-        <div class="animate-card link-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: 225ms">
-          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
-          <div class="p-5 flex items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span>
-            <h3 class="text-base sm:text-[17px] font-bold text-[#0f2942] leading-snug">Journal of Science Education for the Gifted</h3>
-          </div>
+        <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
         </div>
       </div>
     </section>
+
+    <section aria-label="필터 및 보기 설정" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white/85 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 border border-[#e2f1f8] shadow-sm mb-8">
+      <div id="filterPills" class="flex flex-wrap items-center gap-2" role="group" aria-label="유형 필터"></div>
+      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5">
+        <div class="relative">
+          <label for="sortSelect" class="sr-only">정렬 기준</label>
+          <select id="sortSelect" class="appearance-none pl-3.5 pr-9 py-2 rounded-xl text-sm font-semibold bg-sky-50/70 text-[#0f2942] border border-sky-200/80 hover:border-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-400/40 transition-colors cursor-pointer">
+            <option value="default">기본순</option>
+            <option value="name">이름순</option>
+            <option value="publisher">출판사순</option>
+          </select>
+          <svg class="w-4 h-4 text-sky-600 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+      </div>
+    </section>
+
+    <main id="itemsContainer" aria-live="polite"></main>
   </div>
 
   <!-- Minimalist Light Footer -->
-  <footer class="mt-auto border-t border-sky-100/90 bg-white/60 backdrop-blur-sm py-7">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+  <footer class="mt-auto border-t border-sky-100/90 bg-white/50 backdrop-blur-sm py-7">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <p>© Skyfolder · 기상 기후 AI 인터랙티브 · Meteorology · Climate × AI Interactive</p>
-      <div class="flex items-center gap-4">
-        <a href="publications.html" class="font-medium text-[#4d7c0f] hover:text-[#0284c7] transition-colors">
-          연구실적 (Publications)
-        </a>
-        <span class="text-slate-300">|</span>
-        <a href="index.html" class="font-medium text-[#0284c7] hover:text-[#4d7c0f] transition-colors">
-          ← 홈
-        </a>
-      </div>
+      <a href="index.html" class="font-medium text-sky-700 hover:text-lime-700 transition-colors">
+        ← 홈
+      </a>
     </div>
   </footer>
 
+  <script>
+const DATA = [
+  {
+    "id": 1,
+    "title": "Atmospheric Environment",
+    "publisher": "Elsevier",
+    "category": "국제학술지",
+    "tags": [
+      "대기환경",
+      "대기화학"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Journal of Geophysical Research: Atmospheres (AGU)",
+    "publisher": "AGU · Wiley",
+    "category": "국제학술지",
+    "tags": [
+      "대기과학",
+      "지구물리"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Elementa: Science of the Anthropocene",
+    "publisher": "University of California Press",
+    "category": "국제학술지",
+    "tags": [
+      "인류세",
+      "지구시스템"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Atmospheric Research",
+    "publisher": "Elsevier",
+    "category": "국제학술지",
+    "tags": [
+      "대기과학",
+      "구름·강수"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Atmospheric Chemistry and Physics",
+    "publisher": "Copernicus · EGU",
+    "category": "국제학술지",
+    "tags": [
+      "대기화학",
+      "대기물리"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Chemosphere",
+    "publisher": "Elsevier",
+    "category": "국제학술지",
+    "tags": [
+      "환경화학"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Carbon Balance and Management",
+    "publisher": "Springer Nature · BMC",
+    "category": "국제학술지",
+    "tags": [
+      "탄소순환",
+      "탄소관리"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Atmosphere",
+    "publisher": "MDPI",
+    "category": "국제학술지",
+    "tags": [
+      "대기과학"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Journal of Korea Environmental Sciences Society",
+    "publisher": "한국환경과학회",
+    "category": "국내학술지",
+    "tags": [
+      "환경과학"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Journal of Science Education for the Gifted",
+    "publisher": "한국과학영재교육학회",
+    "category": "국내학술지",
+    "tags": [
+      "과학영재교육"
+    ]
+  }
+];
+    const CATEGORIES = ["국제학술지", "국내학술지"];
+    const SORTS = ['default', 'name', 'publisher'];
+    const SORT_FN = {
+      default: (a, b) => a.id - b.id,
+      name: (a, b) => a.title.localeCompare(b.title),
+      publisher: (a, b) => a.publisher.localeCompare(b.publisher) || a.title.localeCompare(b.title)
+    };
+    const CATEGORY_STYLES = {
+      '국제학술지': 'bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80',
+      '국내학술지': 'bg-[#ecfccb] text-[#4d7c0f] border border-lime-200/90'
+    };
+
+    function createCard(d, index, isGrid) {
+      const badge = CATEGORY_STYLES[d.category] || 'bg-sky-50 text-sky-700';
+      return `
+        <article class="animate-card grant-card bg-white rounded-2xl overflow-hidden flex flex-col justify-between" style="animation-delay: ${index * 45}ms">
+          ${isGrid ? ACCENT : ''}
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-[#0284c7] border border-sky-100">
+                  <svg class="w-3.5 h-3.5 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                  Reviewer
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold ${badge}">${d.category}</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-bold text-[#0f2942] leading-snug">${d.title}</h2>
+              <div class="mt-3 flex items-center gap-2 text-sm text-slate-500">
+                <svg class="w-4 h-4 text-sky-500/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                <span class="font-medium text-slate-600">${d.publisher}</span>
+              </div>
+            </div>
+            ${tagsHTML(d.tags)}
+          </div>
+        </article>`;
+    }
+
+    const state = { filter: '전체', sort: SORTS[0], view: 'timeline' };
+    const filterPillsEl = document.getElementById('filterPills');
+    const sortSelectEl = document.getElementById('sortSelect');
+    const viewTimelineBtn = document.getElementById('viewTimelineBtn');
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const containerEl = document.getElementById('itemsContainer');
+    if (!viewTimelineBtn) state.view = 'grid';
+
+    function renderFilters() {
+      filterPillsEl.innerHTML = ['전체', ...CATEGORIES].map((cat) => {
+        const count = cat === '전체' ? DATA.length : DATA.filter((d) => d.category === cat).length;
+        const isActive = state.filter === cat;
+        const btnClass = isActive
+          ? 'bg-[#0284c7] text-white border-[#0284c7] shadow-sm'
+          : 'bg-white text-slate-600 border-sky-100 hover:bg-sky-50 hover:border-sky-200 hover:text-sky-800';
+        return `
+          <button type="button" data-filter="${cat}" aria-pressed="${isActive}"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all cursor-pointer ${btnClass}">
+            <span>${cat}</span>
+            <span class="${isActive ? 'text-sky-100' : 'text-slate-400'} text-xs font-bold">(${count})</span>
+          </button>`;
+      }).join('');
+      filterPillsEl.querySelectorAll('button[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => { state.filter = btn.getAttribute('data-filter'); renderFilters(); renderItems(); });
+      });
+    }
+
+    function updateViewButtons() {
+      if (!viewTimelineBtn) return;
+      const on = ['bg-white', 'text-[#0284c7]', 'shadow-sm'];
+      const off = ['text-slate-500', 'hover:text-[#0f2942]'];
+      const [a, b] = state.view === 'timeline' ? [viewTimelineBtn, viewGridBtn] : [viewGridBtn, viewTimelineBtn];
+      a.classList.add(...on); a.classList.remove(...off); a.setAttribute('aria-pressed', 'true');
+      b.classList.remove(...on); b.classList.add(...off); b.setAttribute('aria-pressed', 'false');
+    }
+
+    function renderItems() {
+      const items = (state.filter === '전체' ? [...DATA] : DATA.filter((d) => d.category === state.filter)).sort(SORT_FN[state.sort]);
+      if (items.length === 0) {
+        containerEl.innerHTML = `<div class="text-center py-16 px-4 rounded-2xl bg-white border border-[#e2f1f8] shadow-sky-soft"><p class="text-slate-500 text-sm">선택한 조건에 해당하는 항목이 없습니다.</p></div>`;
+        return;
+      }
+      if (state.view === 'timeline') {
+        containerEl.innerHTML = `
+          <div class="relative pl-7 sm:pl-11 space-y-6 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-4 before:bottom-4 before:w-[3px] before:rounded-full before:bg-gradient-to-b before:from-[#38bdf8] before:via-[#7dd3fc] before:to-[#a3e635]">
+            ${items.map((d, i) => `
+              <div class="relative">
+                <span class="absolute -left-7 sm:-left-11 top-6 flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full ${d.isLatest ? 'bg-lime-200/70' : 'bg-sky-100/90'} shadow-sm">
+                  <span class="w-3 h-3 rounded-full ${d.isLatest ? 'bg-gradient-to-tr from-[#0284c7] to-[#84cc16] ring-4 ring-lime-200/70' : 'bg-[#38bdf8] ring-4 ring-sky-100'}"></span>
+                </span>
+                ${createCard(d, i, false)}
+              </div>`).join('')}
+          </div>`;
+      } else {
+        containerEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-5">${items.map((d, i) => createCard(d, i, true)).join('')}</div>`;
+      }
+    }
+
+    function tagsHTML(tags) {
+      if (!tags || !tags.length) return '';
+      return `<div class="mt-5 pt-4 border-t border-sky-100/70 flex flex-wrap gap-1.5">${tags.map((t) => `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-50/80 text-sky-700/90 border border-sky-100">#${t}</span>`).join('')}</div>`;
+    }
+    const ACCENT = '<div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>';
+
+    sortSelectEl.addEventListener('change', (e) => { state.sort = e.target.value; renderItems(); });
+    if (viewTimelineBtn) {
+      viewTimelineBtn.addEventListener('click', () => { if (state.view !== 'timeline') { state.view = 'timeline'; updateViewButtons(); renderItems(); } });
+      viewGridBtn.addEventListener('click', () => { if (state.view !== 'grid') { state.view = 'grid'; updateViewButtons(); renderItems(); } });
+    }
+    renderFilters();
+    updateViewButtons();
+    renderItems();
+
+  </script>
 </body>
 </html>
