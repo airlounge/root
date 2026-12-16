@@ -153,7 +153,7 @@
       </div>
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#e2f1f8] shadow-sky-soft flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <p class="text-xs font-semibold text-slate-500">초청 강연 · 진로교육</p>
+          <p class="text-xs font-semibold text-slate-500">초청 강연 · 특강</p>
           <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0f2942] tracking-tight">7<span class="text-base font-semibold text-slate-400 ml-0.5">건</span></p>
         </div>
         <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0">
@@ -333,23 +333,23 @@ const DATA = [
   },
   {
     "period": "2019",
-    "label": "진로 교육",
+    "label": "특강",
     "title": "진로 특강 - 대기환경과학 소개 ",
     "org": "김해 진영중학교 진로교육",
     "tags": [],
     "id": 11,
-    "category": "진로교육",
+    "category": "초청 강연·세미나",
     "sortKey": 201900,
     "isLatest": false
   },
   {
     "period": "2018",
-    "label": "진로 교육",
+    "label": "특강",
     "title": "진로 특강 - 자연과학과 환경문제",
     "org": "화명중학교 진로교육",
     "tags": [],
     "id": 12,
-    "category": "진로교육",
+    "category": "초청 강연·세미나",
     "sortKey": 201800,
     "isLatest": false
   },
@@ -431,7 +431,7 @@ const DATA = [
     "isLatest": false
   }
 ];
-    const CATEGORIES = ["외부 강의", "초청 강연·세미나", "진로교육", "심사·자문·평가"];
+    const CATEGORIES = ["외부 강의", "초청 강연·세미나", "심사·자문·평가"];
     const SORTS = ['newest', 'oldest'];
     const SORT_FN = {
       newest: (a, b) => b.sortKey - a.sortKey || a.id - b.id,
@@ -440,7 +440,6 @@ const DATA = [
     const CATEGORY_STYLES = {
       '외부 강의': 'bg-[#e0f2fe] text-[#0369a1] border border-sky-200/80',
       '초청 강연·세미나': 'bg-[#ecfccb] text-[#4d7c0f] border border-lime-200/90',
-      '진로교육': 'bg-amber-50 text-amber-700 border border-amber-200',
       '심사·자문·평가': 'bg-[#ccfbf1] text-[#0f766e] border border-teal-200/80'
     };
 
