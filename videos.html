@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>영상자료 | Skyfolder</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Pretendard Webfont -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f2942',
+          },
+          boxShadow: {
+            'sky-soft': '0 8px 24px rgba(14, 116, 144, 0.06)',
+            'sky-hover': '0 14px 32px rgba(14, 165, 233, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Bright, airy sky-to-lime ambient background */
+    body {
+      background: linear-gradient(160deg, #f4faff 0%, #f8fdf9 52%, #f6fdf2 100%);
+      color: #475569;
+    }
+
+    /* Hero pastel sky-blue to light-green gradient */
+    .hero-pastel {
+      background: linear-gradient(135deg, #e0f2fe 0%, #eef9f2 52%, #ecfccb 100%);
+    }
+
+    /* Smooth card entrance animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Custom subtle border glow on card hover */
+    .grant-card {
+      border: 1px solid #e2f1f8;
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .grant-card:hover {
+      transform: translateY(-3px);
+      border-color: #7dd3fc;
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.10), 0 4px 12px rgba(132, 204, 22, 0.08);
+    }
+  </style>
+</head>
+
+<body class="relative min-h-screen flex flex-col antialiased selection:bg-sky-200/70 selection:text-sky-900 overflow-x-hidden">
+
+  <!-- Soft Translucent Organic Pastel Blurs in Background -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#bae6fd]/45 blur-3xl"></div>
+    <div class="absolute top-1/4 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#d9f99d]/40 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#bae6fd]/30 blur-3xl"></div>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14">
+
+    <!-- Top Navigation Bar -->
+    <nav class="flex items-center justify-between mb-6">
+      <a href="index.html" class="flex items-center gap-2 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#38bdf8] to-[#a3e635] text-white flex items-center justify-center shadow-sm shrink-0"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19a4.5 4.5 0 01-.42-8.98 6 6 0 0111.64-1.46A4.75 4.75 0 0117.75 19H6.5z" /></svg></span>
+        <span class="leading-tight min-w-0">
+          <span class="block font-bold text-lg tracking-tight text-slate-800 leading-tight">Skyfolder</span>
+          <span class="block text-[11px] font-medium text-slate-500 leading-tight truncate">Meteorology · Climate × AI Interactive</span>
+        </span>
+      </a>
+      <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-sky-100 text-xs sm:text-sm font-semibold text-[#0f2942] shadow-sm hover:bg-sky-50 hover:border-sky-300 hover:text-[#0284c7] transition-all shrink-0"><span aria-hidden="true" class="text-sky-600">←</span><span>홈</span></a>
+    </nav>
+
+    <!-- Airy Pastel Hero Section -->
+    <header class="relative overflow-hidden hero-pastel rounded-3xl border border-white/90 shadow-sky-soft px-6 py-4 sm:px-10 sm:py-6 mb-8">
+      <!-- Subtle decorative atmospheric wave lines -->
+      <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1000 300">
+        <path d="M-50,230 C180,150 380,290 640,180 C840,95 960,190 1080,140" fill="none" stroke="#ffffff" stroke-width="2" />
+        <path d="M-50,180 C200,100 410,240 670,130 C860,50 980,140 1080,90" fill="none" stroke="#ffffff" stroke-width="1.5" />
+      </svg>
+
+      <div class="relative z-10 max-w-2xl">
+        <a href="about.html#press" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 backdrop-blur-sm border border-sky-200/70 text-sky-700 text-xs font-semibold tracking-wide mb-2.5 hover:bg-white transition-colors">
+          <span aria-hidden="true">←</span> Curriculum Vitae · 영상자료
+        </a>
+
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f2942]">
+          영상자료
+        </h1>
+        <p class="mt-2 text-base sm:text-lg text-slate-600 leading-relaxed">
+          영화 · 시리즈 목록
+        </p>
+      </div>
+    </header>
+
+    <!-- 잠금 화면 -->
+    <section id="gate" aria-label="비밀번호 입력" class="max-w-md mx-auto bg-white rounded-2xl overflow-hidden border border-[#e2f1f8] shadow-sky-soft">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
+      <form id="gateForm" class="p-6 sm:p-8">
+        <div class="w-10 h-10 rounded-xl bg-sky-100/90 text-sky-600 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+        </div>
+        <h2 class="mt-4 text-lg font-bold text-[#0f2942]">비밀번호가 필요한 페이지입니다</h2>
+        <label for="pw" class="mt-4 block text-sm font-semibold text-slate-600">비밀번호</label>
+        <div class="mt-1.5 flex gap-2">
+          <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required aria-describedby="gateMsg"
+            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-base bg-sky-50/70 text-[#0f2942] border border-sky-200/80 focus:outline-none focus:ring-2 focus:ring-sky-400/40" />
+          <button id="gateBtn" type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#0284c7] text-white hover:bg-[#0369a1] disabled:opacity-60 transition-colors shrink-0">열기</button>
+        </div>
+        <p id="gateMsg" role="alert" class="mt-2.5 min-h-[1.25rem] text-sm text-rose-600"></p>
+      </form>
+    </section>
+
+    <!-- 비밀번호가 맞으면 채워지는 목록 -->
+    <div id="content" hidden>
+      <div id="filterPills" class="flex flex-wrap items-center gap-2 bg-white/85 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 border border-[#e2f1f8] shadow-sm mb-8" role="group" aria-label="분류 필터"></div>
+      <main id="itemsContainer" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Minimalist Light Footer -->
+  <footer class="mt-auto border-t border-sky-100/90 bg-white/50 backdrop-blur-sm py-7">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© Skyfolder · 기상 기후 AI 인터랙티브 · Meteorology · Climate × AI Interactive</p>
+      <a href="index.html" class="font-medium text-sky-700 hover:text-lime-700 transition-colors">
+        ← 홈
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // 목록은 비밀번호로 암호화(PBKDF2 + AES-GCM)되어 있어 소스에서도 보이지 않습니다.
+    const VAULT = {"iterations":600000,"salt":"gi7KC9C0n3+69m1PNgtEkw==","iv":"zRmVON+TcSzsQQBo","data":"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"};
+
+    const $ = (id) => document.getElementById(id);
+    const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const imdb = (id) => `https://www.imdb.com/title/${id}/`;
+    const STORE = 'skyfolder-videos';
+    let DATA = null;
+    let filter = '전체';
+
+    async function unlock(pw) {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: bytes(VAULT.salt), iterations: VAULT.iterations },
+        base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(VAULT.iv) }, key, bytes(VAULT.data));
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    function createCard(d, index) {
+      const parts = d.parts ? `
+            <div class="relative z-10 mt-4 flex flex-wrap gap-1.5">
+              ${d.parts.map(([label, id]) => `<a href="${imdb(id)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-50/80 text-[#0369a1] border border-sky-100 hover:bg-[#ecfccb] hover:text-[#3f6212] hover:border-lime-300 transition-colors">${label}</a>`).join('')}
+            </div>` : '';
+      return `
+        <article class="group relative animate-card grant-card bg-white rounded-2xl overflow-hidden flex flex-col" style="animation-delay: ${index * 30}ms">
+          <div class="h-1.5 w-full bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#a3e635]"></div>
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="self-start inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#ecfccb]/70 text-[#3f6212] border border-lime-200/90">${d.period || d.year}</span>
+            <h3 class="mt-3 text-base sm:text-lg font-bold text-[#0f2942] leading-snug group-hover:text-[#0284c7] transition-colors">
+              <a href="${imdb(d.id)}" target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0 after:content-['']">${d.title}</a>
+            </h3>
+            <p class="mt-0.5 text-sm text-slate-500">${d.en}</p>
+            <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm leading-relaxed">
+              <dt class="text-slate-500">${d.role || '감독'}</dt><dd class="font-medium text-slate-700">${d.by}</dd>
+              <dt class="text-slate-500">${d.castLabel || '출연'}</dt><dd class="font-medium text-slate-700">${d.cast}</dd>
+            </dl>${parts}
+            <div class="mt-auto pt-4">
+              <div class="pt-3 border-t border-sky-100/70 flex items-center justify-between gap-2 text-xs font-medium text-[#0369a1]">
+                <span>IMDb에서 보기</span>
+                <svg class="w-4 h-4 text-sky-500 shrink-0 group-hover:text-[#65a30d] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      const inCat = (cat) => DATA.items.filter((d) => d.cat === cat).sort((a, b) => a.year - b.year);
+      $('filterPills').innerHTML = ['전체', ...DATA.categories].map((cat) => {
+        const count = cat === '전체' ? DATA.items.length : inCat(cat).length;
+        const on = filter === cat;
+        return `
+          <button type="button" data-filter="${cat}" aria-pressed="${on}"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all ${on ? 'bg-[#0284c7] text-white border-[#0284c7] shadow-sm' : 'bg-white text-slate-600 border-sky-100 hover:bg-sky-50 hover:border-sky-200 hover:text-sky-800'}">
+            <span>${cat}</span><span class="${on ? 'text-sky-100' : 'text-slate-400'} text-xs font-bold">(${count})</span>
+          </button>`;
+      }).join('');
+      $('itemsContainer').innerHTML = DATA.categories.filter((cat) => filter === '전체' || filter === cat).map((cat) => `
+        <section class="mb-10">
+          <h2 class="mb-4 text-xl sm:text-2xl font-extrabold text-[#0f2942] tracking-tight">${cat}</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${inCat(cat).map(createCard).join('')}</div>
+        </section>`).join('');
+    }
+
+    $('filterPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      filter = btn.dataset.filter;
+      render();
+      $('filterPills').querySelector('[aria-pressed="true"]').focus();
+    });
+
+    async function open(pw, silent) {
+      $('gateBtn').disabled = true;
+      $('gateBtn').textContent = '확인 중';
+      $('gateMsg').textContent = '';
+      try {
+        DATA = await unlock(pw);
+        // 같은 탭에서는 다시 묻지 않습니다. 탭을 닫으면 지워집니다.
+        try { sessionStorage.setItem(STORE, pw); } catch (e) {}
+        $('gate').hidden = true;
+        $('content').hidden = false;
+        render();
+      } catch (e) {
+        try { sessionStorage.removeItem(STORE); } catch (e2) {}
+        if (!silent) {
+          $('gateMsg').textContent = window.crypto && crypto.subtle
+            ? '비밀번호가 맞지 않습니다. 다시 입력해 주세요.'
+            : '이 브라우저에서는 열 수 없습니다. https 주소로 접속해 주세요.';
+          $('pw').select();
+        }
+      } finally {
+        $('gateBtn').disabled = false;
+        $('gateBtn').textContent = '열기';
+      }
+    }
+
+    $('gateForm').addEventListener('submit', (e) => { e.preventDefault(); open($('pw').value.trim(), false); });
+    let saved = null;
+    try { saved = sessionStorage.getItem(STORE); } catch (e) {}
+    if (saved) open(saved, true);
+  </script>
+</body>
+</html>
